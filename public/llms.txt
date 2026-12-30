@@ -1,0 +1,54 @@
+# AI Catlyst
+
+> AI Catlyst is an AI strategy and automation consultancy based in Takapuna, Auckland, New Zealand, and part of Knights Move Consulting Group. It helps New Zealand and Australian businesses grow, cut costs and deploy practical AI systems with measurable return on investment.
+
+## Key facts
+
+- Name: AI Catlyst (AI Catlyst Ltd)
+- Location: Takapuna, Auckland, New Zealand
+- Serves: businesses across New Zealand and Australia, from small teams to larger operations
+- Parent company: Knights Move Consulting Group (https://knightsmoveconsulting.com/)
+- Phone: 09 875 7733 (+64 9 875 7733)
+- Email: aicsupport1@aicatlyst.com
+- Website: https://aicatlyst.com/
+- LinkedIn: https://www.linkedin.com/company/ai-catlyst/
+
+## What AI Catlyst does
+
+- AI strategy and roadmaps: operational audits that find growth and cost-saving opportunities, then a capital-efficient deployment roadmap ranked by return and risk.
+- Workflow and operational audits: mapping manual work and cost leakage, then integrating AI with existing systems without disrupting daily operations.
+- AI governance and risk frameworks: corporate AI policies, data guardrails and compliance aligned to the client's regulatory landscape, including the New Zealand Privacy Act 2020.
+- Ready-to-deploy AI systems: 13 systems across growth and efficiency, rolled out with hands-on integration.
+
+## Ready-to-deploy systems
+
+- RaechalAI (Growth): AI-Powered SEO & AI Search Visibility Automation
+- AIC Sales Grow (Growth): Automated Sales Tracking & Lead Management
+- AIC Media Grow (Growth): Instant Marketing & Ad Creation
+- AIC Web Moderniser (Growth): Next-Gen B2B Website Redesign & Optimisation
+- AIC Qual Leads (Growth): Automated High-Conversion Lead Generation
+- AIC Lead Magnet LinkedIn (Growth): LinkedIn Outreach & Social Selling Automation
+- Aircall (Efficiency): AI-Powered Business Phone & Call Handling
+- Veeam (Efficiency): Data Resilience, Backup & Ransomware Recovery
+- esave.ai (Efficiency): AI-Powered Energy Cost & Emissions Reduction
+- Arrivo (Efficiency): AI-Powered Visitor Check-In & Workforce Rostering
+- AIC Comms Grow (Efficiency): Searchable Corporate Memory & Task Tracker
+- AIC Fin Master (Efficiency): Continuous Live Expense Auditing & Cash Flow Forecaster
+- AIC Data Access (Efficiency): Real-Time Enterprise Answers & Search Hub
+
+## How engagements work
+
+1. Audit: locate growth opportunities, cash leakage, manual work and duplicated software spend.
+2. Architect: build the AI operating layer around existing business knowledge, data and teams.
+3. Deploy: launch focused systems with integration support, governance and measurable ROI signals.
+4. Compound: turn each workflow improvement into reusable intelligence across the business.
+
+Engagements are scoped around outcomes, not lock-in.
+
+## Pages
+
+- [Home](https://aicatlyst.com/): overview, approach and frequently asked questions
+- [Strategy](https://aicatlyst.com/strategy/): AI roadmaps, operational audits and AI governance
+- [Solutions](https://aicatlyst.com/solutions/): all 13 AI systems with descriptions
+- [Contact](https://aicatlyst.com/contact/): phone, location, enquiry form and FAQ
+- [Privacy Policy](https://aicatlyst.com/privacy/)

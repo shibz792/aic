@@ -63,7 +63,7 @@ function startServer(root, port) {
 }
 
 async function main() {
-  const port = 4173
+  const port = Number(process.env.PRERENDER_PORT) || 4173
   const server = await startServer(distDir, port)
   const browser = await chromium.launch({ args: ['--no-sandbox'] })
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
@@ -96,10 +96,18 @@ async function main() {
     } else if (route.path !== '/') {
       await page.goto(`http://127.0.0.1:${port}${route.path}`, { waitUntil: 'networkidle' })
     }
-    // Let the route settle: title/meta effect + above-fold reveal observers.
-    await page.waitForTimeout(400)
+    // Let the route settle: title/meta/structured-data effects, plus the
+    // in-view number counters (1.4s) so the snapshot holds final values.
+    await page.waitForTimeout(1800)
 
-    const html = await page.evaluate(() => '<!doctype html>\n' + document.documentElement.outerHTML)
+    // Snapshot a clean, fully visible document: drop the JS-only motion
+    // state so content isn't hidden before the bundle loads.
+    const html = await page.evaluate(() => {
+      document.documentElement.classList.remove('motion-ready')
+      document.querySelectorAll('.is-in').forEach((el) => el.classList.remove('is-in'))
+      document.querySelectorAll('.site-header').forEach((el) => el.classList.remove('scrolled', 'tucked'))
+      return '<!doctype html>\n' + document.documentElement.outerHTML
+    })
     const outPath = path.join(distDir, route.out)
     fs.mkdirSync(path.dirname(outPath), { recursive: true })
     fs.writeFileSync(outPath, html)

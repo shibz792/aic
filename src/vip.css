@@ -1,0 +1,875 @@
+/* VIP event pages (/vip-evening, /vip-evening/thank-you).
+   Split out of styles.css so the main-site redesign can't change them.
+   They keep their original fonts and base button behaviour, scoped here. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..800&family=Geist+Mono:wght@400..700&display=swap');
+
+.vip-shell {
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  font-family: var(--font-body);
+}
+
+.vip-shell .button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  text-decoration: none;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), background-color 0.24s var(--ease);
+}
+
+.vip-shell .button.primary { color: #fff; }
+
+:where(.vip-shell) .button:hover { transform: translateY(-2px); }
+
+/* Element defaults the VIP pages were designed against (zero-specificity
+   so the page's own class rules still win, exactly as before). */
+:where(.vip-shell) :where(h1, h2, h3, p) { margin: 0; }
+
+:where(.vip-shell) :where(h1, h2, h3) {
+  color: #201a3d;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:where(.vip-shell) h1 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  margin-bottom: 20px;
+}
+
+:where(.vip-shell) h2 { font-size: clamp(25px, 2.9vw, 33px); }
+
+:where(.vip-shell) h3 {
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* =========================================================================
+   VIP event landing page, standalone, unlisted route (see main.jsx).
+   Written as an actual invitation, not a SaaS landing page: sections
+   alternate between a dark navy editorial mode and a light paper mode
+   (not one flat page), headlines use the site's own display font rather
+   than an added serif, hairline-divided lists stand in for icon-badge
+   card grids, and a single restrained accent color runs throughout.
+   Sections carry their own background + tone via CSS custom properties
+   that every shared component (.vip-h2, .vip-list-item, etc.) reads from,
+   so the same markup renders correctly in either mode.
+   ========================================================================= */
+
+.vip-shell {
+  --vip-navy: #16224d;
+  --vip-navy-deep: #080c1c;
+  --vip-cream: #f6f2ea;
+  --vip-violet: #8a6fb8;
+  --vip-violet-light: #b8a3dd;
+  --vip-violet-deep: #5a3f8a;
+  --vip-green: #00b388;
+  --vip-green-dark: #00966f;
+  --vip-line: rgba(255, 255, 255, 0.13);
+  --vip-line-soft: rgba(255, 255, 255, 0.08);
+  --vip-ink: rgba(255, 255, 255, 0.94);
+  --vip-body: rgba(255, 255, 255, 0.68);
+  --vip-muted: rgba(255, 255, 255, 0.48);
+  --vip-heading: #fff;
+  min-height: 100vh;
+  background: var(--vip-cream);
+  color: var(--vip-body);
+}
+
+.vip-shell .ambient-bg {
+  display: none;
+}
+
+/* Light-mode sections: header, footer and the content sections between
+   the dark hero/problem/details blocks. Overriding the same custom
+   properties the dark mode uses means every shared component (headings,
+   lists, hairlines, the ghost button) adapts automatically. */
+
+.vip-networking,
+.vip-demo,
+.vip-closing,
+.vip-footer {
+  background: var(--vip-cream);
+  --vip-line: rgba(8, 12, 28, 0.14);
+  --vip-line-soft: rgba(8, 12, 28, 0.08);
+  --vip-ink: rgba(8, 12, 28, 0.88);
+  --vip-body: rgba(8, 12, 28, 0.62);
+  --vip-muted: rgba(8, 12, 28, 0.46);
+  --vip-heading: #0b0f1f;
+  --vip-violet-light: var(--vip-violet-deep);
+  color: var(--vip-body);
+}
+
+.vip-hero,
+.vip-problem,
+.vip-details {
+  background: var(--vip-navy-deep);
+}
+
+.vip-eyebrow {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vip-muted);
+}
+
+.vip-h1 {
+  margin: 0 auto 30px;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--vip-heading);
+  text-wrap: balance;
+}
+
+.vip-h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--vip-heading);
+  text-wrap: balance;
+}
+
+.vip-closing .vip-h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+}
+
+.vip-section-sub {
+  max-width: 56ch;
+  margin: 0 0 30px;
+  color: var(--vip-body);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+/* Header — quiet, not a product nav bar */
+
+.vip-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 242, 234, 0.86);
+  border-bottom: 1px solid rgba(8, 12, 28, 0.1);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  --vip-line: rgba(8, 12, 28, 0.14);
+  --vip-line-soft: rgba(8, 12, 28, 0.08);
+  --vip-ink: rgba(8, 12, 28, 0.88);
+  --vip-body: rgba(8, 12, 28, 0.62);
+  --vip-muted: rgba(8, 12, 28, 0.46);
+  --vip-heading: #0b0f1f;
+  --vip-violet-light: var(--vip-violet-deep);
+}
+
+.vip-header-inner {
+  position: relative;
+  width: min(100% - 40px, 1100px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-block: 16px;
+}
+
+.vip-header-inner > a.button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.vip-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2.8vw, 18px);
+}
+
+.vip-brand-logo {
+  display: block;
+  height: clamp(20px, 5.6vw, 34px);
+  width: auto;
+  object-fit: contain;
+}
+
+.vip-brand-logo-aircall {
+  height: clamp(17px, 4.9vw, 30px);
+}
+
+.vip-brand-x {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 2.6vw, 18px);
+  color: var(--vip-muted);
+}
+
+/* Buttons — a solid, high-contrast pill CTA with a resting glow that
+   lifts further on hover, not a flat mono label. */
+
+.button.vip-btn {
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--vip-green);
+  color: #06231b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 34px -14px rgba(0, 179, 136, 0.7);
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), background-color 0.24s var(--ease), color 0.24s var(--ease);
+}
+
+.button.vip-btn::after {
+  content: "→";
+  display: inline-block;
+  transition: transform 0.24s var(--ease);
+}
+
+.button.vip-btn:hover {
+  background: var(--vip-green-dark);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -14px rgba(0, 179, 136, 0.85);
+}
+
+.button.vip-btn:hover::after {
+  transform: translateX(4px);
+}
+
+.button.vip-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--vip-line);
+  color: var(--vip-ink);
+  box-shadow: none;
+}
+
+.button.vip-btn-ghost:hover {
+  border-color: var(--vip-green);
+  background: transparent;
+  color: var(--vip-green);
+  box-shadow: none;
+}
+
+.button.vip-btn-accent {
+  background: var(--vip-green);
+  color: #06231b;
+}
+
+.button.vip-btn-accent:hover {
+  background: var(--vip-green-dark);
+  color: #fff;
+}
+
+.button.vip-btn-lg {
+  min-height: 62px;
+  padding-inline: 42px;
+  font-size: 15px;
+}
+
+/* Compact (header/sticky-bar) variant: no room for the arrow flourish,
+   and sizes scale continuously with clamp() so it never collides with
+   the brand lockup, instead of jumping at fixed breakpoints. */
+
+.button.vip-btn-compact {
+  min-height: clamp(38px, 9vw, 46px);
+  padding-inline: clamp(12px, 4vw, 24px);
+  font-size: clamp(11px, 2.6vw, 13px);
+  gap: 0;
+}
+
+.button.vip-btn-compact::after {
+  display: none;
+}
+
+/* Hero — a single centred invitation, not a two-column marketing hero */
+
+.vip-hero {
+  position: relative;
+  padding: 88px 0 72px;
+  overflow: hidden;
+}
+
+.vip-hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  translate: -50% 0;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(138, 111, 184, 0.16), transparent 68%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.vip-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 40px, 720px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.vip-kicker {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--vip-green);
+}
+
+.vip-preline {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--vip-violet-light);
+}
+
+/* Ornament: a small, quiet waveform flourish standing in for a divider rule */
+
+.vip-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 18px;
+  margin: 0 auto 30px;
+}
+
+.vip-ornament i {
+  display: block;
+  width: 2px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--vip-violet-light);
+  opacity: 0.7;
+  animation: vip-ornament-pulse 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+.vip-hero-sub {
+  max-width: 46ch;
+  margin: 0 auto 26px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--vip-body);
+}
+
+.vip-audience {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 58ch;
+  margin: 0 auto 34px;
+  padding: 30px 0;
+  border-top: 1px solid var(--vip-line);
+  border-bottom: 1px solid var(--vip-line);
+  text-align: center;
+}
+
+.vip-audience-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--vip-green);
+}
+
+.vip-audience-titles {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--vip-heading);
+}
+
+.vip-audience-title {
+  white-space: nowrap;
+}
+
+.vip-audience-sep {
+  color: var(--vip-muted);
+  font-weight: 400;
+}
+
+.vip-detail-block {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto 34px;
+  text-align: left;
+}
+
+.vip-detail-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14.5px;
+  color: var(--vip-ink);
+}
+
+.vip-detail-label {
+  flex-shrink: 0;
+  width: 52px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vip-muted);
+}
+
+.vip-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.vip-hero-note {
+  max-width: 40ch;
+  font-size: 12.5px;
+  color: var(--vip-muted);
+}
+
+/* Sections */
+
+.vip-section {
+  padding: 72px 0;
+  border-top: 1px solid var(--vip-line-soft);
+}
+
+.vip-section-inner {
+  width: min(100% - 40px, 820px);
+  margin-inline: auto;
+}
+
+/* Networking — the exclusivity + connection pillar, as statement and prose */
+
+.vip-networking .vip-section-inner {
+  text-align: center;
+}
+
+.vip-statement {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.3;
+  color: var(--vip-heading);
+}
+
+.vip-networking .vip-section-sub {
+  margin-inline: auto;
+}
+
+.vip-inline-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 44px;
+  text-align: left;
+}
+
+.vip-inline-list > div {
+  padding: 0 28px;
+  border-left: 1px solid var(--vip-line);
+}
+
+.vip-inline-list > div:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.vip-inline-list h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vip-heading);
+}
+
+.vip-inline-list p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--vip-body);
+}
+
+/* Lists — replace icon-badge card grids with a typeset, numbered list */
+
+.vip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--vip-line);
+}
+
+.vip-list-item {
+  display: flex;
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--vip-line);
+}
+
+.vip-list-index {
+  flex-shrink: 0;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vip-green);
+  width: 28px;
+}
+
+.vip-list-item h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vip-heading);
+}
+
+.vip-list-item p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vip-body);
+}
+
+.vip-list-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  row-gap: 0;
+}
+
+.vip-list-2col .vip-list-item {
+  border-bottom: 1px solid var(--vip-line);
+}
+
+.vip-demo .vip-btn-lg {
+  margin-top: 40px;
+}
+
+/* Event details card — an inserted ticket, the one lighter surface on the page */
+
+.vip-details-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 44px 34px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--vip-line);
+  text-align: center;
+}
+
+.vip-details-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--vip-line);
+}
+
+.vip-details-month {
+  width: 100%;
+  padding: 7px 0;
+  background: var(--vip-green);
+  color: #06231b;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vip-details-day {
+  padding: 10px 0 2px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--vip-heading);
+}
+
+.vip-details-dow {
+  width: 100%;
+  padding: 0 0 10px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vip-muted);
+}
+
+.vip-details-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.vip-details-body h3 {
+  margin: 0 0 20px;
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--vip-heading);
+}
+
+.vip-details-list {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.vip-details-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vip-ink);
+}
+
+.vip-details-list .vip-detail-label {
+  width: 56px;
+}
+
+.vip-details-host {
+  margin: 0 0 22px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vip-muted);
+}
+
+/* Closing — mirrors the hero to bookend the page */
+
+.vip-closing-inner {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.vip-closing p {
+  margin: 22px 0 30px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--vip-body);
+}
+
+.vip-closing .vip-btn-lg {
+  margin-top: 6px;
+}
+
+.vip-closing .vip-hero-note {
+  display: block;
+  margin: 16px auto 0;
+}
+
+/* Footer */
+
+.vip-footer {
+  padding: 44px 0 96px;
+  border-top: 1px solid var(--vip-line-soft);
+  text-align: center;
+}
+
+.vip-footer-inner {
+  width: min(100% - 40px, 1100px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.vip-footer-inner p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--vip-muted);
+}
+
+.vip-footer-contact a {
+  color: var(--vip-green);
+  font-weight: 600;
+}
+
+/* Sticky conversion bar */
+
+.vip-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  transform: translateY(100%);
+  transition: transform 0.32s var(--ease);
+  background: rgba(8, 12, 28, 0.94);
+  border-top: 1px solid var(--vip-line);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+}
+
+.vip-sticky-bar.is-visible {
+  transform: translateY(0);
+}
+
+.vip-sticky-inner {
+  width: min(100% - 32px, 1100px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.vip-sticky-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vip-sticky-text strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vip-sticky-text span {
+  font-size: 11.5px;
+  color: var(--vip-muted);
+}
+
+/* Motion */
+
+@keyframes vip-ornament-pulse {
+  0%, 100% { height: 30%; opacity: 0.5; }
+  50% { height: 100%; opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .vip-inline-list {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .vip-inline-list > div {
+    border-left: none;
+    padding-left: 0;
+    padding-right: 0;
+    border-top: 1px solid var(--vip-line);
+    padding-top: 24px;
+  }
+
+  .vip-inline-list > div:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .vip-list-2col {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .vip-header-inner {
+    gap: 12px;
+  }
+
+  .vip-hero {
+    padding: 64px 0 56px;
+  }
+
+  .vip-detail-block {
+    align-items: flex-start;
+  }
+
+  .vip-details-card {
+    padding: 24px;
+  }
+
+  .vip-sticky-text span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-ornament i {
+    animation: none;
+    height: 60%;
+  }
+
+  .vip-sticky-bar {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

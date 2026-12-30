@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import emailjs from '@emailjs/browser'
 import {
@@ -6,7 +6,8 @@ import {
   Clapperboard as LucideClapperboard,
   Globe as LucideGlobe,
   UserPlus as LucideUserPlus,
-  Brain as LucideBrain,
+  MessagesSquare as LucideMessages,
+  Database as LucideDatabase,
   LineChart as LucideLineChart,
   Search as LucideSearch,
   BadgeCheck as LucideBadgeCheck,
@@ -14,12 +15,18 @@ import {
   ShieldCheck as LucideShieldCheck,
   Target as LucideTarget,
   Workflow as LucideWorkflow,
-  Sparkles as LucideSparkles,
+  ArrowUpRight as LucideArrowUpRight,
+  Lock as LucideLock,
+  Users as LucideUsers,
+  FileCheck as LucideFileCheck,
+  Check as LucideCheck,
+  X as LucideX,
   Quote as LucideQuote,
   Phone as LucidePhone,
   MapPin as LucideMapPin,
 } from 'lucide-react'
 import './styles.css'
+import './vip.css'
 
 const EMAILJS_SERVICE_ID = 'service_qfxq99o'
 const EMAILJS_TEMPLATE_ID = 'template_8liysfa'
@@ -27,14 +34,17 @@ const EMAILJS_PUBLIC_KEY = 'QF-nja7VZqVffH9T-'
 emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY })
 const groupLine = 'A Knights Move Consulting Group Company'
 const assetPath = (path) => `${import.meta.env.BASE_URL}${path}`
+const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const logoSrc = assetPath('aicatlyst-logo-true.webp')
-const heroImageSrc = assetPath('hero-image.webp')
-const contactImageSrc = assetPath('contact-image.webp')
-const strategyImageSrc = assetPath('strategy-image.webp')
 const esaveaiLogoSrc = assetPath('esaveai-logo.webp')
 const aircallLogoSrc = assetPath('aircall-logo.svg')
 const arrivoLogoSrc = assetPath('arrivo-logo.svg')
 const raechalaiLogoSrc = assetPath('raechalai-logo.webp')
+const veeamLogoSrc = assetPath('veeam-logo.svg')
+const markSrc = assetPath('aicatlyst-mark.png')
+const heroImageSrc = assetPath('hero-image.webp')
+const contactImageSrc = assetPath('contact-image.webp')
+const strategyImageSrc = assetPath('strategy-image.webp')
 
 const routes = [
   ['Home', 'home'],
@@ -45,8 +55,8 @@ const routes = [
 
 const meta = {
   home: {
-    pageTitle: 'AI Catlyst | AI Strategy & Automation for ANZ Businesses',
-    metaDescription: 'AI Catlyst helps Australian and New Zealand businesses deploy crisis-proof AI strategy, operational efficiencies, and measurable ROI — fast, practical, and built to scale.',
+    pageTitle: 'AI Catlyst | AI Strategy & Automation for New Zealand Businesses',
+    metaDescription: 'Auckland-based AI consultancy helping New Zealand and Australian businesses grow, cut costs and deploy practical AI systems with measurable ROI.',
     eyebrow: 'A Knights Move Consulting Group Company',
     title: 'Crisis-Proof Strategy. Exceptional Delivery. ',
     accent: 'Exponential Bottom-Line Growth.',
@@ -54,17 +64,17 @@ const meta = {
     cta: 'Talk to Our Experts',
   },
   strategy: {
-    pageTitle: 'AI Strategy & Roadmaps for ANZ Businesses | AI Catlyst',
-    metaDescription: 'Get a clear, capital-efficient AI roadmap built around your business. AI Catlyst designs strategy, governance, and deployment plans for Australia and New Zealand.',
+    pageTitle: 'AI Strategy, Roadmaps & Governance in New Zealand | AI Catlyst',
+    metaDescription: 'Get a clear, fundable AI roadmap for your New Zealand business. Operational audits, AI governance and deployment plans from an Auckland team.',
     eyebrow: 'Your Business Growth with AI',
     title: 'Crisis-Proof, Future-Proof Application of AI for ',
     accent: 'Optimal Results.',
-    text: 'We analyze your business layout first, deploying AI to accelerate growth and manufacture rapid efficiencies.',
+    text: 'We analyse your business layout first, deploying AI to accelerate growth and manufacture rapid efficiencies.',
     cta: 'View solutions',
   },
   solutions: {
-    pageTitle: 'Ready-to-Deploy AI Solutions | AI Catlyst',
-    metaDescription: 'Explore ready-to-deploy AI systems for sales, marketing, finance, and operations — built for growing businesses across Australia and New Zealand.',
+    pageTitle: 'AI Solutions for NZ Businesses: Aircall, Veeam & More | AI Catlyst',
+    metaDescription: '13 ready-to-deploy AI systems for sales, marketing, operations and finance, including Aircall, Veeam and esave.ai, for New Zealand businesses.',
     eyebrow: 'Immediate Growth & Efficiencies',
     title: '',
     accent: 'Ready to Deploy Solutions',
@@ -72,8 +82,8 @@ const meta = {
     cta: 'Explore solutions',
   },
   contact: {
-    pageTitle: 'Contact AI Catlyst | Talk to Our AI Strategy Experts',
-    metaDescription: 'Talk to AI Catlyst about AI strategy, automation, and growth systems for your business. Servicing Australia and New Zealand.',
+    pageTitle: 'Contact AI Catlyst | AI Consultants in Takapuna, Auckland',
+    metaDescription: 'Talk to AI Catlyst, an AI strategy and automation team in Takapuna, Auckland. Call 09 875 7733 or send a message about your business.',
     eyebrow: 'Contact Our Experts',
     title: '',
     accent: 'Take Action Today',
@@ -84,8 +94,8 @@ const meta = {
   // for a legal page. Unlike the VIP routes below, this is a real public
   // page: indexed, and included in sitemap.xml.
   privacy: {
-    pageTitle: 'Privacy Policy | AI Catlyst',
-    metaDescription: 'How AI Catlyst collects, uses, and protects personal information, including the analytics, advertising, and form tools used on this site.',
+    pageTitle: 'Privacy Policy | AI Catlyst, Auckland, New Zealand',
+    metaDescription: 'How AI Catlyst in Auckland, New Zealand collects, uses and protects personal information under the Privacy Act 2020, including analytics and forms.',
     robots: 'index, follow',
   },
   // Standalone event landing page — reachable only via direct link, not part
@@ -111,31 +121,41 @@ const meta = {
 const triad = [
   ['01', 'The Foundation: Business Leaders', "Multi-industry veterans who natively navigate market volatility, complex corporate cash flows, and tight operational cost structures. We don't guess your business, we leverage your internal experts and apply rigorous financial discipline to build affordable roadmaps that scale businesses of any size."],
   ['02', 'The Delivery: Solution Transformers', 'Master enterprise architects who map processes, eliminate operational friction, and guarantee completely seamless, non-disruptive integration workflows into your current software infrastructure.'],
-  ['03', 'The Catalyst: Next-Gen Technologists', 'Engineers focused purely on the pragmatic monetization of cutting-edge tech. We design autonomous digital tools, structured LLMs, and intelligent AI data systems built for rapid bottom-line results.'],
+  ['03', 'The Catalyst: Next-Gen Technologists', 'Engineers focused purely on the pragmatic monetisation of cutting-edge tech. We design autonomous digital tools, structured LLMs, and intelligent AI data systems built for rapid bottom-line results.'],
 ]
 
 const advisory = [
-  ['Business Assessment & AI Roadmap Architecture', 'We begin by deeply auditing your operations to locate immediate opportunities for growth and cost reduction. From there, our architects build a highly effective, capital-efficient deployment roadmap utilizing cutting-edge technology and tailored AI systems designed to deliver bottom-line value as quickly as possible.', 'End-to-End Operational Friction Report, Actionable AI Deployment Matrix, and Accelerated ROI Roadmap.'],
+  ['Business Assessment & AI Roadmap Architecture', 'We begin by deeply auditing your operations to locate immediate opportunities for growth and cost reduction. From there, our architects build a highly effective, capital-efficient deployment roadmap utilising cutting-edge technology and tailored AI systems designed to deliver bottom-line value as quickly as possible.', 'End-to-End Operational Friction Report, Actionable AI Deployment Matrix, and Accelerated ROI Roadmap.'],
   ['Workflow & Operational Audits', 'We map your manual resource drags and hidden cost leakages first. Our Solution Transformers then connect your legacy databases with automated AI capabilities, designing the secure AI layer around legacy systems without interrupting your daily operations.', 'Target Operating Model Design, Automated Workflow Schematics, and System Integration Protocols.'],
   ['Corporate AI Governance & Risk Frameworks', 'Ethical execution protects your downside during rapid scaling. We design robust corporate AI policies, data compliance guardrails, and risk mitigation frameworks tailored to your regulatory landscape. We ensure your proprietary enterprise data remains completely secure and fully compliant with emerging industry standards.', 'Custom Corporate AI Blueprint, Data Privacy & Security Guardrails, and Executive Compliance Sign-off.'],
 ]
 
 const solutions = [
+  ['RaechalAI', 'RaechalAI', 'AI-Powered SEO & AI Search Visibility Automation', 'Turns weeks of SEO guesswork into an afternoon of approved fixes. The platform audits your site for technical and content gaps, drafts optimised copy and schema, and publishes straight to WordPress, Shopify, or Webflow once you sign off. It also tracks whether ChatGPT, Gemini, Perplexity, and Claude are citing your brand, closing the gap between traditional search rankings and visibility in AI answers without hiring a dedicated SEO team.', 'growth', raechalaiLogoSrc],
   ['AIC Sales Grow', 'Sales Grow', 'Automated Sales Tracking & Lead Management', "Stops your sales team from wasting hours on manual CRM data entry. By securely connecting to your team's day-to-day communication stack, the system automatically reads incoming inquiries, creates customer profiles, scores lead interest, and instantly drafts tailored replies. It cuts down expensive software clutter and accelerates your pipeline without expanding headcount.", 'growth'],
   ['AIC Media Grow', 'Media Grow', 'Instant Marketing & Ad Creation', 'Replaces slow, high-cost marketing studio production with rapid, high-margin software processing power. Simply input a link to a high-performing industry benchmark, and the system forensically analyzes why it works, writing fresh scripts, generating realistic voiceovers, assembling video variations, and dropping production-ready drafts straight into your campaign ad manager instantly.', 'growth'],
-  ['AIC Web Moderniser', 'Web Moderniser', 'Next-Gen B2B Website Redesign & Optimization', 'Transforms your slow corporate website into a premium, high-converting digital storefront built for the Australian and New Zealand market. Engineered to strip out clunky legacy code, implement lightning-fast layouts, and map smart customer journeys that turn casual clicks into immediate, qualified business leads without relying on ongoing developer fees.', 'growth'],
+  ['AIC Web Moderniser', 'Web Moderniser', 'Next-Gen B2B Website Redesign & Optimisation', 'Transforms your slow corporate website into a premium, high-converting digital storefront built for the Australian and New Zealand market. Engineered to strip out clunky legacy code, implement lightning-fast layouts, and map smart customer journeys that turn casual clicks into immediate, qualified business leads without relying on ongoing developer fees.', 'growth'],
   ['AIC Qual Leads', 'Qual Leads', 'Automated High-Conversion Lead Generation', 'Delivers ready-to-buy prospects straight to your pipeline without the stress of cold-calling. Once you input your exact target profile and highly convertible audience parameters, the system automatically crawls public records, open networks, and business indices to filter out noise, providing fully verified, highly qualified sales leads built to convert immediately.', 'growth'],
-  ['AIC Lead Magnet LinkedIn', 'Lead Magnet LinkedIn', 'LinkedIn Outreach & Social Selling Automation', 'Builds a high-volume LinkedIn prospecting engine for B2B teams. The system organizes audience targeting, AI-personalized outreach, campaign sequencing, reply management, performance analytics, A/B testing, and CRM handoff so your pipeline grows without manual profile-by-profile chasing.', 'growth'],
-  ['RaechalAI', 'RaechalAI', 'AI-Powered SEO & AI Search Visibility Automation', 'Turns weeks of SEO guesswork into an afternoon of approved fixes. The platform audits your site for technical and content gaps, drafts optimized copy and schema, and publishes straight to WordPress, Shopify, or Webflow once you sign off. It also tracks whether ChatGPT, Gemini, Perplexity, and Claude are citing your brand, closing the gap between traditional search rankings and visibility in AI answers without hiring a dedicated SEO team.', 'growth', raechalaiLogoSrc],
+  ['AIC Lead Magnet LinkedIn', 'Lead Magnet LinkedIn', 'LinkedIn Outreach & Social Selling Automation', 'Builds a high-volume LinkedIn prospecting engine for B2B teams. The system organises audience targeting, AI-personalised outreach, campaign sequencing, reply management, performance analytics, A/B testing, and CRM handoff so your pipeline grows without manual profile-by-profile chasing.', 'growth'],
+  ['Aircall', 'Aircall', 'AI-Powered Business Phone & Call Handling', 'Replaces a fragmented phone stack with one modern communication system built for revenue and support teams. AI voice agents provide 24/7 coverage for routine and after-hours calls, real-time coaching and live transcription support agents mid-conversation, and every interaction syncs automatically back into your CRM. With 250+ native integrations, it keeps sales, support, and operations aligned without adding headcount.', 'efficiency', aircallLogoSrc],
+  ['Veeam', 'Veeam', 'Data Resilience, Backup & Ransomware Recovery', 'Protects every workload your business runs, across cloud, virtual, physical, and SaaS, from one platform. Immutable backups keep a clean copy out of reach of ransomware, recovery is fast and verified, and built-in data security shows what sensitive data you hold and who can reach it. Trusted by 80% of the Fortune 500 and a 10-time Leader in the Gartner Magic Quadrant for data protection, it keeps your business audit-ready and AI-ready with no lock-in.', 'efficiency', veeamLogoSrc],
+  ['esave.ai', 'esave.ai', 'AI-Powered Energy Cost & Emissions Reduction', 'Cuts wasted energy spend without new hardware or workflow disruption. The platform continuously analyzes building and facility usage patterns, automatically deploys efficiency improvements, and delivers 15-30% average savings backed by a guaranteed ROI. It tracks carbon emissions in real time and generates automated ESG compliance reporting, turning sustainability targets into measurable bottom-line results.', 'efficiency', esaveaiLogoSrc],
+  ['Arrivo', 'Arrivo', 'AI-Powered Visitor Check-In & Workforce Rostering', 'Replaces a manual front desk and paper sign-in sheets with one synced platform across kiosk, admin portal, and mobile app. Visitors check in via iPad or QR code in seconds, while managers get drag-and-drop rostering, one-tap leave approvals, and instant evacuation lists pulled from live attendance data. A built-in AI assistant answers day-to-day workplace questions in plain language, so front-of-house runs itself across single sites or multi-location teams.', 'efficiency', arrivoLogoSrc],
   ['AIC Comms Grow', 'Comms Grow', 'Searchable Corporate Memory & Task Tracker', 'Prevents crucial details and client decisions from vanishing the second a meeting ends. The system securely logs internal and external discussions to build a private, fully searchable memory engine for your managers. It automatically extracts project commitments, sets interactive tracking tasks, and ensures client handover data is never lost when staff members leave.', 'efficiency'],
   ['AIC Fin Master', 'Fin Master', 'Continuous Live Expense Auditing & Cash Flow Forecaster', 'Acts as a continuous Digital CFO to eliminate operational blindspots. The system scans bank accounts and financial entries every 6 hours to catch administrative overcharges or fraud immediately, alerts the team via Slack in plain English, runs advanced cash flow projections, and drafts professional, investor-ready updates in seconds.', 'efficiency'],
   ['AIC Data Access', 'Data Access', 'Real-Time Enterprise Answers & Search Hub', "Safely links your company's records, operational archives, and historical documentation into one clear interface. Allows leadership and staff to instantly search corporate information and pull up accurate, decision-ready answers in seconds, completely removing operational friction and saving hours of administrative searching.", 'efficiency'],
-  ['esave.ai', 'esave.ai', 'AI-Powered Energy Cost & Emissions Reduction', 'Cuts wasted energy spend without new hardware or workflow disruption. The platform continuously analyzes building and facility usage patterns, automatically deploys efficiency improvements, and delivers 15-30% average savings backed by a guaranteed ROI. It tracks carbon emissions in real time and generates automated ESG compliance reporting, turning sustainability targets into measurable bottom-line results.', 'efficiency', esaveaiLogoSrc],
-  ['Aircall', 'Aircall', 'AI-Powered Business Phone & Call Handling', 'Replaces a fragmented phone stack with one modern communication system built for revenue and support teams. AI voice agents provide 24/7 coverage for routine and after-hours calls, real-time coaching and live transcription support agents mid-conversation, and every interaction syncs automatically back into your CRM. With 250+ native integrations, it keeps sales, support, and operations aligned without adding headcount.', 'efficiency', aircallLogoSrc],
-  ['Arrivo', 'Arrivo', 'AI-Powered Visitor Check-In & Workforce Rostering', 'Replaces a manual front desk and paper sign-in sheets with one synced platform across kiosk, admin portal, and mobile app. Visitors check in via iPad or QR code in seconds, while managers get drag-and-drop rostering, one-tap leave approvals, and instant evacuation lists pulled from live attendance data. A built-in AI assistant answers day-to-day workplace questions in plain language, so front-of-house runs itself across single sites or multi-location teams.', 'efficiency', arrivoLogoSrc],
 ]
 
-const solutionIcons = ['pipeline', 'media', 'web', 'lead', 'linkedin', 'memory', 'finance', 'search']
+const solutionIcons = {
+  'AIC Sales Grow': 'pipeline',
+  'AIC Media Grow': 'media',
+  'AIC Web Moderniser': 'web',
+  'AIC Qual Leads': 'lead',
+  'AIC Lead Magnet LinkedIn': 'linkedin',
+  'AIC Comms Grow': 'memory',
+  'AIC Fin Master': 'finance',
+  'AIC Data Access': 'data',
+}
 
 const journey = [
   ['Audit', 'Locate growth opportunities, cash leakage, manual drag, and duplicated software spend.'],
@@ -172,7 +192,7 @@ function routeHref(slug) {
   return slug === 'home' ? '/' : `/${slug}/`
 }
 
-function useInView(threshold = 0.2) {
+function useInView({ threshold = 0.2, rootMargin = '0px 0px -8% 0px' } = {}) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
   useEffect(() => {
@@ -183,33 +203,199 @@ function useInView(threshold = 0.2) {
         setInView(true)
         observer.disconnect()
       }
-    }, { threshold })
+    }, { threshold, rootMargin })
     observer.observe(el)
     return () => observer.disconnect()
-  }, [threshold])
+  }, [threshold, rootMargin])
   return [ref, inView]
 }
 
-function Reveal({ children, delay = 0, as = 'div', className = '' }) {
-  const [ref, inView] = useInView()
-  const Tag = as
-  return (
-    <Tag ref={ref} className={`reveal ${inView ? 'in-view' : ''} ${className}`} style={{ '--delay': `${delay}s` }}>
-      {children}
-    </Tag>
-  )
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Scroll-driven motion for the whole page, set up once per route:
+// - [data-reveal] elements fade/rise in as they enter the viewport
+// - .statement gets --p (0 to 1) so its words light up in reading order
+// - .journey-steps gets a --progress value (0 to 1) for its fill line
+// - .hero gets --hero-shift for a gentle parallax on its image
+function usePageMotion(route) {
+  useEffect(() => {
+    const root = document.documentElement
+    const reduced = prefersReducedMotion()
+    const targets = Array.from(document.querySelectorAll('[data-reveal]'))
+
+    let observer
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-in'))
+    } else {
+      root.classList.add('motion-ready')
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in')
+            observer.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+      targets.forEach((el) => observer.observe(el))
+    }
+
+    if (reduced) return () => observer?.disconnect()
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const vh = window.innerHeight
+      const hero = document.querySelector('.hero')
+      if (hero) hero.style.setProperty('--hero-shift', `${Math.min(window.scrollY, vh) * 0.08}px`)
+
+      const statement = document.querySelector('.statement')
+      if (statement) {
+        const rect = statement.getBoundingClientRect()
+        const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.3)))
+        statement.style.setProperty('--p', progress.toFixed(3))
+      }
+
+      const steps = document.querySelector('.journey-steps')
+      if (steps) {
+        const rect = steps.getBoundingClientRect()
+        const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height + vh * 0.35)))
+        steps.style.setProperty('--progress', progress.toFixed(3))
+        steps.querySelectorAll('li').forEach((li, index, list) => {
+          li.classList.toggle('is-active', progress >= (index + 0.35) / list.length)
+        })
+      }
+
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      observer?.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [route])
 }
 
-function AmbientBackground() {
-  return (
-    <div className="ambient-bg" aria-hidden="true">
-      <span className="ambient-blob ambient-a" />
-      <span className="ambient-blob ambient-b" />
-      <span className="ambient-blob ambient-c" />
-      <span className="ambient-blob ambient-d" />
-      <span className="ambient-blob ambient-e" />
-    </div>
-  )
+function CountUp({ value, duration = 1400 }) {
+  const [ref, inView] = useInView({ threshold: 0.4 })
+  const [shown, setShown] = useState(value)
+  useEffect(() => {
+    if (!inView || prefersReducedMotion()) return undefined
+    let raf
+    let start
+    const tick = (now) => {
+      if (start === undefined) start = now
+      const t = Math.min(1, (now - start) / duration)
+      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, value, duration])
+  return <span ref={ref}>{shown}</span>
+}
+
+const SITE = 'https://aicatlyst.com'
+const ORG_ID = `${SITE}/#organization`
+
+function breadcrumb(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, url], index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${SITE}${url}` })),
+  }
+}
+
+function faqSchema(items) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }
+}
+
+function structuredDataFor(route) {
+  const provider = { '@id': ORG_ID }
+  const nz = { '@type': 'Country', name: 'New Zealand' }
+  const au = { '@type': 'Country', name: 'Australia' }
+  if (route === 'home') {
+    return [
+      { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'AI Catlyst', inLanguage: 'en-NZ', publisher: provider },
+      faqSchema(homeFaqs),
+    ]
+  }
+  if (route === 'strategy') {
+    return [
+      breadcrumb([['Home', '/'], ['Strategy', '/strategy/']]),
+      ...advisory.map(([name, description, deliverable]) => ({
+        '@type': 'Service',
+        name,
+        serviceType: 'AI consulting',
+        description,
+        provider,
+        areaServed: [nz, au],
+        offers: { '@type': 'Offer', description: `Deliverables: ${deliverable}` },
+      })),
+    ]
+  }
+  if (route === 'solutions') {
+    return [
+      breadcrumb([['Home', '/'], ['Solutions', '/solutions/']]),
+      {
+        '@type': 'ItemList',
+        name: 'Ready-to-deploy AI systems',
+        numberOfItems: solutions.length,
+        itemListElement: solutions.map(([name, , purpose, description, category], index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: `${SITE}/solutions/#${slugify(name)}`,
+          item: {
+            '@type': 'Service',
+            name,
+            serviceType: purpose,
+            description,
+            category: category === 'growth' ? 'Growth' : 'Efficiency',
+            provider,
+            areaServed: [nz, au],
+          },
+        })),
+      },
+    ]
+  }
+  if (route === 'contact') {
+    return [
+      breadcrumb([['Home', '/'], ['Contact', '/contact/']]),
+      { '@type': 'ContactPage', url: `${SITE}/contact/`, name: 'Contact AI Catlyst', about: provider },
+      faqSchema(contactFaqs),
+    ]
+  }
+  if (route === 'privacy') return [breadcrumb([['Home', '/'], ['Privacy Policy', '/privacy/']])]
+  return []
+}
+
+function useStructuredData(route) {
+  useEffect(() => {
+    const graph = structuredDataFor(route)
+    let tag = document.getElementById('page-structured-data')
+    if (!graph.length) {
+      tag?.remove()
+      return
+    }
+    if (!tag) {
+      tag = document.createElement('script')
+      tag.type = 'application/ld+json'
+      tag.id = 'page-structured-data'
+      document.head.appendChild(tag)
+    }
+    tag.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+  }, [route])
 }
 
 function App() {
@@ -235,10 +421,14 @@ function App() {
       const url = new URL(link.href, window.location.href)
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return
       event.preventDefault()
-      window.history.pushState({}, '', url.pathname)
+      window.history.pushState({}, '', url.pathname + url.hash)
       setRoute(getRoute())
       setMenuOpen(false)
       window.scrollTo({ top: 0, behavior: 'instant' })
+      if (url.hash) {
+        // Let the new route render, then bring the linked card into view.
+        setTimeout(() => document.querySelector(url.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+      }
     }
     document.addEventListener('click', onClick)
 
@@ -246,25 +436,6 @@ function App() {
       window.removeEventListener('popstate', onPop)
       document.removeEventListener('click', onClick)
     }
-  }, [])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    let activeCard = null
-    const onMove = (event) => {
-      const card = event.target.closest('.solution-card, .advisory-card, .governance-pillar, .solution-chip')
-      if (card !== activeCard) {
-        activeCard?.style.removeProperty('--mx')
-        activeCard?.style.removeProperty('--my')
-        activeCard = card
-      }
-      if (!card) return
-      const rect = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
-    }
-    document.addEventListener('pointermove', onMove)
-    return () => document.removeEventListener('pointermove', onMove)
   }, [])
 
   useEffect(() => {
@@ -281,6 +452,7 @@ function App() {
       document.head.appendChild(canonical)
     }
     canonical.setAttribute('href', canonicalUrl)
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.setAttribute('href', canonicalUrl))
 
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', activeMeta.pageTitle)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
@@ -292,6 +464,9 @@ function App() {
   // The base Meta Pixel script (index.html head) already fires the first
   // PageView on initial page load. This only re-fires it on subsequent
   // client-side route changes, so it isn't double-counted on mount.
+  usePageMotion(route)
+  useStructuredData(route)
+
   const pixelMounted = useRef(false)
   useEffect(() => {
     if (!pixelMounted.current) {
@@ -328,7 +503,6 @@ function App() {
 
   return (
     <div className="site-shell">
-      <AmbientBackground />
       <Header active={route} menuOpen={menuOpen} setMenuOpen={setMenuOpen} openInquiry={openInquiry} />
       <main>
         {route === 'home' && <HomePage openInquiry={openInquiry} />}
@@ -345,9 +519,18 @@ function App() {
 
 function Header({ active, menuOpen, setMenuOpen, openInquiry }) {
   const [scrolled, setScrolled] = useState(false)
+  const [tucked, setTucked] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 12)
+      if (Math.abs(y - lastY) > 6) {
+        setTucked(y > lastY && y > 480)
+        lastY = y
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -360,31 +543,37 @@ function Header({ active, menuOpen, setMenuOpen, openInquiry }) {
 
   return (
     <>
-      <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
-        <a className={`brand ${active === 'home' ? 'brand-home' : ''}`} href="/" aria-label="AI Catlyst home">
-          <img src={logoSrc} alt="AI Catlyst" className="brand-mark" width="220" height="61" loading="eager" decoding="async" />
-        </a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {routes.map(([label, slug]) => <a key={slug} className={active === slug ? 'active' : ''} href={routeHref(slug)}>{label}</a>)}
-        </nav>
-        <div className="header-action">
-          <span>Driving Growth & Efficiencies with AI</span>
-          <button type="button" className="button primary compact" onClick={() => openInquiry()}>Contact experts</button>
+      <header className={`site-header ${scrolled ? 'scrolled' : ''} ${tucked && !menuOpen ? 'tucked' : ''}`}>
+        <div className="header-inner">
+          <a className="brand" href="/" aria-label="AI Catlyst home">
+            <img src={logoSrc} alt="AI Catlyst" className="brand-mark" width="220" height="61" loading="eager" decoding="async" />
+          </a>
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {routes.map(([label, slug]) => <a key={slug} className={active === slug ? 'active' : ''} aria-current={active === slug ? 'page' : undefined} href={routeHref(slug)}>{label}</a>)}
+          </nav>
+          <div className="header-action">
+            <a className="header-phone" href="tel:+6498757733">09 875 7733</a>
+            <button type="button" className="button primary compact" onClick={() => openInquiry()}>Talk to an expert</button>
+          </div>
+          <button className="menu-button" type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+            <span />
+            <span />
+          </button>
         </div>
-        <button className="menu-button" type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
-          <span />
-          <span />
-          <span />
-        </button>
       </header>
       {menuOpen && (
         <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
-          <div className="mobile-logo">
-            <img src={logoSrc} alt="AI Catlyst" width="200" height="55" loading="lazy" decoding="async" />
+          <div className="mobile-menu-top">
+            <img src={logoSrc} alt="AI Catlyst" width="160" height="44" loading="lazy" decoding="async" />
+            <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
           </div>
-          {routes.map(([label, slug]) => <a key={slug} href={routeHref(slug)}>{label}</a>)}
-          <button type="button" className="button primary" onClick={openMobileInquiry}>Contact experts</button>
+          <nav aria-label="Mobile navigation">
+            {routes.map(([label, slug]) => <a key={slug} className={active === slug ? 'active' : ''} href={routeHref(slug)}>{label}</a>)}
+          </nav>
+          <div className="mobile-menu-foot">
+            <button type="button" className="button primary" onClick={openMobileInquiry}>Talk to an expert</button>
+            <a href="tel:+6498757733">09 875 7733</a>
+          </div>
         </div>
       )}
     </>
@@ -395,30 +584,57 @@ function HomePage({ openInquiry }) {
   return (
     <>
       <Hero route="home" visual={<HomeVisual />} openInquiry={openInquiry} />
+      <SystemsMarquee />
+      <Statement
+        label="Our approach"
+        text="We focus on the foundational health of your business first. Growth, structural efficiency, and rapid return come before technology, so AI stays affordable for businesses of any size and protects your capital when markets turn."
+      />
+      <StackPanels label="What we do" title="One partner, from first audit to systems that run themselves." panels={homePanels} />
       <Triad />
       <OperatingJourney />
-      <SolutionsPreview openInquiry={openInquiry} />
+      <SolutionsBento openInquiry={openInquiry} />
+      <Testimonial />
       <ExpertPartnership />
-      <HomeCta openInquiry={openInquiry} />
+      <FaqSection
+        items={homeFaqs}
+        className="home-faq-section"
+        label="FAQ"
+        title="Questions New Zealand businesses ask us about AI."
+        text="Straight answers about cost, tools, data security, and getting started."
+      />
+      <ClosingCta
+        openInquiry={openInquiry}
+        title="Ready to put AI to work in your business?"
+        text="No complexity, no confusion. Just direct growth and real cost savings, delivered by seasoned specialists."
+      />
     </>
   )
 }
 
 function StrategyPage({ openInquiry }) {
+  const panels = advisory.map(([title, text, deliverable], index) => ({
+    label: ['Assess', 'Map', 'Protect'][index],
+    title,
+    text,
+    points: splitList(deliverable),
+    tone: ['sky', 'lavender', 'mist'][index],
+    visual: <AdvisoryVisual index={index} />,
+  }))
   return (
     <>
-      <Hero route="strategy" visual={<StrategyVisual />} openInquiry={openInquiry} compact />
-      <section className="section strategy-advisory-section">
-        <div className="wrapper">
-          <SectionHeader title="Strategy before software." text="Premium, outcome-led corporate consulting focused on bottom-line results, fast deployment, and risk mitigation." />
-          <div className="advisory-grid">
-            {advisory.map(([title, text, deliverable], index) => <AdvisoryCard key={title} title={title} text={text} deliverable={deliverable} index={index} />)}
-          </div>
-        </div>
-      </section>
+      <Hero route="strategy" visual={<StrategyVisual />} openInquiry={openInquiry} />
+      <Statement
+        label="Strategy before software"
+        text="We analyse how your business actually runs before recommending a single tool. Every engagement is outcome-led, built around bottom-line results, fast deployment, and risk you can see and control."
+      />
+      <StackPanels label="Advisory" title="Three engagements. Each one ends in something you can act on." panels={panels} />
       <StrategySequencer />
       <GovernanceLab />
-      <StrategyCta openInquiry={openInquiry} />
+      <ClosingCta
+        openInquiry={openInquiry}
+        title="Start with a clear, fundable AI roadmap."
+        text={meta.strategy.text}
+      />
     </>
   )
 }
@@ -426,20 +642,28 @@ function StrategyPage({ openInquiry }) {
 function SolutionsPage({ openInquiry }) {
   return (
     <>
-      <Hero route="solutions" visual={<SystemsMap />} openInquiry={openInquiry} compact />
+      <Hero route="solutions" visual={<PartnerStrip />} openInquiry={openInquiry} />
+      <SystemsMarquee />
       <section className="section solutions-section" id="solutions-groups">
         <div className="wrapper">
-          <SectionHeader title="Plug-and-play business tools built to drive growth immediately." text="Maintain a flexible, balanced grid of fast-acting operational tools built to erase manual tasks and deliver immediate monthly savings." />
+          <SectionHeader label="The library" title="Plug-and-play business tools, built to drive growth immediately." text="Fast-acting operational tools that remove manual work and deliver monthly savings." />
           <SolutionsGroups />
-          <div className="bespoke-note">
-            <strong>Need something bespoke?</strong>
-            <p>We also design bespoke or customised solutions for any business issue that can&rsquo;t be solved by our existing solutions. We will continue expanding the library with more solutions in the future.</p>
+          <div className="bespoke-note" data-reveal>
+            <div>
+              <h3>Need something bespoke?</h3>
+              <p>We also design customised solutions for business problems our existing systems don&rsquo;t cover, and we keep adding to the library.</p>
+            </div>
+            <button className="button primary" type="button" onClick={() => openInquiry()}>Discuss a custom build</button>
           </div>
         </div>
       </section>
-      <SolutionSelector />
+      <PressureExplorer />
       <ImplementationSprint />
-      <SolutionsCta openInquiry={openInquiry} />
+      <ClosingCta
+        openInquiry={openInquiry}
+        title="Tell us where the pressure is. We'll match the system."
+        text={meta.solutions.text}
+      />
     </>
   )
 }
@@ -447,9 +671,9 @@ function SolutionsPage({ openInquiry }) {
 function ContactPage({ openInquiry }) {
   return (
     <>
-      <Hero route="contact" visual={<ContactVisual />} openInquiry={openInquiry} compact />
+      <Hero route="contact" visual={<ContactVisual />} openInquiry={openInquiry} />
       <ContactForm />
-      <ContactFaq />
+      <FaqSection items={contactFaqs} label="FAQ" title="Common questions." />
     </>
   )
 }
@@ -484,7 +708,7 @@ function ContactForm() {
             <p>Thanks, {name || 'there'} — we&rsquo;ve received your enquiry and will be in touch shortly.</p>
           </div>
         ) : (
-          <form className="contact-form-panel" onSubmit={submit}>
+          <form className="contact-form-panel" id="contact-form" data-reveal onSubmit={submit}>
             <h2>Send us a message</h2>
             <p>Tell us where the pressure sits in your business, and we&rsquo;ll get back to you directly.</p>
             <div className="inquiry-fields">
@@ -507,19 +731,19 @@ function ContactForm() {
             </button>
           </form>
         )}
-        <aside className="contact-details-panel">
+        <aside className="contact-details-panel" data-reveal>
           <h3>Reach us directly</h3>
-          <a className="contact-detail-row" href="tel:+64273377500">
-            <Icon name="phone" /> 027 337 7500
+          <a className="contact-detail-row" href="tel:+6498757733">
+            <Icon name="phone" /> 09 875 7733
           </a>
           <a
             className="contact-detail-row"
-            href="https://www.google.com/maps/search/?api=1&query=8+Harley+Road,+Hauraki,+Auckland+0622"
+            href="https://www.google.com/maps/search/?api=1&query=Takapuna,+Auckland"
             target="_blank"
             rel="noreferrer"
             data-external
           >
-            <Icon name="pin" /> 8 Harley Road, Hauraki, Auckland 0622
+            <Icon name="pin" /> Takapuna, Auckland
           </a>
           <a
             className="contact-detail-row"
@@ -536,6 +760,15 @@ function ContactForm() {
   )
 }
 
+const homeFaqs = [
+  ['What does AI Catlyst do?', 'AI Catlyst is an AI strategy and automation consultancy based in Takapuna, Auckland, and part of Knights Move Consulting Group. We audit how a business runs, build a practical AI roadmap, and deploy ready-to-run systems for sales, marketing, operations, and finance for businesses across New Zealand and Australia.'],
+  ['Is AI affordable for small and medium businesses in New Zealand?', 'Yes. We start with the foundational health of your business and scope every engagement around outcomes, not lock-in. Our systems scale from small teams to larger operations, so you only pay for what you actually need.'],
+  ['Which AI tools and platforms do you deploy?', 'We deploy 13 ready-to-run systems, including partner platforms Aircall, Veeam, esave.ai, Arrivo, and RaechalAI, alongside our own AIC systems for sales tracking, lead generation, marketing, corporate memory, data access, and finance.'],
+  ['How do you keep our data secure and compliant?', 'Every deployment includes governance: human approval on outcomes, role-based access to data, and logged decisions for audit. We design AI policies and data guardrails around your regulatory landscape, including the New Zealand Privacy Act 2020.'],
+  ['Do you work with businesses outside Auckland?', 'Yes. Our team is based in Takapuna, Auckland, and we work with businesses throughout New Zealand and Australia.'],
+  ['How quickly can we get started?', 'We start with a short conversation to understand where the pressure sits in your business, then move at whatever pace makes sense for you. Call 09 875 7733 or send us a message to begin.'],
+]
+
 const contactFaqs = [
   ['How quickly can we get started?', "We start with a short conversation to understand where the pressure sits in your business, then move at whatever pace makes sense for you."],
   ['Do I need to know exactly what I want first?', "No. Most people start with a general sense of the problem, pipeline, cost, or workflow, and we help narrow it down together."],
@@ -543,14 +776,14 @@ const contactFaqs = [
   ['Is this a long contract?', "We scope every engagement around outcomes, not lock-in. You'll always know what you're committing to before you start."],
 ]
 
-function ContactFaq() {
+function FaqSection({ items, label, title, text, className = '' }) {
   const [open, setOpen] = useState(0)
   return (
-    <section className="section contact-faq-section">
+    <section className={`section contact-faq-section ${className}`}>
       <div className="wrapper">
-        <SectionHeader title="Common questions." />
-        <div className="faq-list">
-          {contactFaqs.map(([question, answer], index) => {
+        <SectionHeader label={label} title={title} text={text} />
+        <div className="faq-list" data-reveal>
+          {items.map(([question, answer], index) => {
             const isOpen = open === index
             return (
               <div className={`faq-row ${isOpen ? 'open' : ''}`} key={question}>
@@ -558,7 +791,7 @@ function ContactFaq() {
                   <span>{question}</span>
                   <b aria-hidden="true">{isOpen ? '−' : '+'}</b>
                 </button>
-                {isOpen && <p className="faq-answer">{answer}</p>}
+                <p className="faq-answer" hidden={!isOpen}>{answer}</p>
               </div>
             )
           })}
@@ -669,8 +902,8 @@ function PrivacyPage() {
           <h2>11. Contact us</h2>
           <p>
             If you have questions about this policy or how we handle your personal information, email us at{' '}
-            <a href="mailto:aicsupport1@aicatlyst.com">aicsupport1@aicatlyst.com</a> or write to us at 8 Harley Road,
-            Hauraki, Auckland 0622, New Zealand.
+            <a href="mailto:aicsupport1@aicatlyst.com">aicsupport1@aicatlyst.com</a> or write to us in
+            Takapuna, Auckland, New Zealand.
           </p>
         </div>
       </div>
@@ -678,37 +911,60 @@ function PrivacyPage() {
   )
 }
 
-function HeroTestimonial() {
+function Testimonial() {
   return (
-    <figure className="hero-testimonial">
-      <i className="hero-testimonial-mark"><Icon name="quote" /></i>
-      <blockquote>The AIC Catlyst team made our entire website transformation effortless. Not only does the new Home Loan Advocate site look incredible, but the turnaround speed and attention to detail exceeded all my expectations. They truly understand what a modern finance business needs to stand out. It has been a pleasure collaborating with a team that delivers top-tier quality so quickly.</blockquote>
-      <figcaption>
-        <strong>Malini Sivananthan</strong>
-        <span>Founder, Home Loan Advocate</span>
-      </figcaption>
-    </figure>
+    <section className="section testimonial-section">
+      <div className="wrapper">
+        <figure className="testimonial" data-reveal>
+          <blockquote>
+            &ldquo;The AI Catlyst team made our entire website transformation effortless. The turnaround speed and attention to detail exceeded all my expectations. They truly understand what a modern finance business needs to stand out.&rdquo;
+          </blockquote>
+          <figcaption>
+            <span className="testimonial-avatar" aria-hidden="true">MS</span>
+            <span>
+              <strong>Malini Sivananthan</strong>
+              <span>Founder, Home Loan Advocate</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   )
 }
 
-function Hero({ route, visual, compact = false, openInquiry }) {
+function Hero({ route, visual, openInquiry }) {
   const page = meta[route]
   return (
-    <section className={`hero ${compact ? 'compact' : ''} hero-${route}`}>
-      <div className="hero-glow" />
+    <section className={`hero hero-${route}`}>
+      <div className="hero-backdrop" aria-hidden="true">
+        <span className="hero-glow hero-glow-a" />
+        <span className="hero-glow hero-glow-b" />
+        <span className="hero-grid" />
+      </div>
       <div className="wrapper hero-inner">
         <div className="hero-copy">
+          {route !== 'home' && <p className="hero-eyebrow">{page.eyebrow}</p>}
           <h1>
-            {page.accent && page.title && <span className="title-lead">{page.title}</span>}
-            {!page.accent && page.title}
-            {page.accent && <span className="title-accent">{page.accent}</span>}
+            {page.title && <span className="title-lead"><span>{page.title.trim()}</span></span>}
+            {page.accent && <span className="title-accent"><span>{page.accent}</span></span>}
           </h1>
-          <p>{page.text}</p>
+          <p className="hero-text">{page.text}</p>
           <div className="actions">
             {route === 'strategy' ? (
-              <a className="button primary" href="/solutions/">View solutions</a>
+              <>
+                <button className="button primary" type="button" onClick={() => openInquiry()}>Book a strategy call</button>
+                <a className="button secondary" href="/solutions/">View solutions</a>
+              </>
             ) : route === 'solutions' ? (
-              <button className="button primary" type="button" onClick={() => openInquiry()}>Talk to experts</button>
+              <>
+                <button className="button primary" type="button" onClick={() => openInquiry()}>Talk to an expert</button>
+                <a className="button secondary" href="#solutions-groups" data-external>Browse the library</a>
+              </>
+            ) : route === 'contact' ? (
+              <>
+                <a className="button primary" href="tel:+6498757733">Call 09 875 7733</a>
+                <a className="button secondary" href="#contact-form" data-external>Send a message</a>
+              </>
             ) : (
               <>
                 <button className="button primary" type="button" onClick={() => openInquiry()}>{page.cta}</button>
@@ -716,7 +972,15 @@ function Hero({ route, visual, compact = false, openInquiry }) {
               </>
             )}
           </div>
-          {route === 'home' && <HeroTestimonial />}
+          {route === 'home' && (
+            <div className="hero-endorse">
+              <a href="https://knightsmoveconsulting.com/" target="_blank" rel="noreferrer" data-external>
+                <span>Part of</span>
+                <strong>Knights Move Consulting Group</strong>
+              </a>
+              <span className="hero-endorse-base">Takapuna, Auckland<br />Serving New Zealand &amp; Australia</span>
+            </div>
+          )}
         </div>
         <div className="hero-visual">{visual}</div>
       </div>
@@ -724,41 +988,169 @@ function Hero({ route, visual, compact = false, openInquiry }) {
   )
 }
 
-function SectionHeader({ title, text }) {
+function Statement({ label, text }) {
+  const words = text.split(' ')
   return (
-    <div className="section-header">
+    <section className="section statement-section">
+      <div className="wrapper">
+        <p className="label">{label}</p>
+        <p className="statement" style={{ '--n': words.length }}>
+          {words.map((word, index) => (
+            <span key={`${word}-${index}`} style={{ '--i': index }}>{word} </span>
+          ))}
+        </p>
+      </div>
+    </section>
+  )
+}
+
+const homePanels = [
+  {
+    label: 'Strategy',
+    title: 'An AI roadmap your leadership can fund with confidence.',
+    text: 'We audit your operations to find where growth and savings are hiding, then build a capital-efficient plan that sequences every investment by return and risk.',
+    points: ['Operational friction report', 'Ranked deployment matrix', 'ROI roadmap'],
+    href: '/strategy/',
+    cta: 'Explore strategy',
+    tone: 'sky',
+    image: 'strategy',
+  },
+  {
+    label: 'Solutions',
+    title: 'Ready-to-run systems that pay back in weeks.',
+    text: 'Thirteen proven systems across sales, marketing, operations, and finance, including partner platforms like Aircall and Veeam, deployed into the tools your team already uses.',
+    points: ['Sales and lead generation', 'Calls, comms, and data access', 'Finance and energy savings'],
+    href: '/solutions/',
+    cta: 'Browse solutions',
+    tone: 'lavender',
+    image: 'contact',
+  },
+  {
+    label: 'Governance',
+    title: 'AI that stays secure, compliant, and accountable.',
+    text: 'Corporate AI policies, data guardrails, and risk frameworks tailored to your regulatory landscape, so scaling never exposes your downside.',
+    points: ['Human approval on every outcome', 'Role-based data access', 'Audit-ready decision logs'],
+    href: '/strategy/',
+    cta: 'How we govern',
+    tone: 'mist',
+    image: 'governance',
+  },
+]
+
+function SystemsGridVisual() {
+  return (
+    <div className="systems-grid-visual" aria-hidden="true">
+      {solutions.map((item, i) => (
+        <span className="systems-tile" key={item[0]} style={{ '--i': i }}>
+          <SolutionMark item={item} />
+          <b>{item[1]}</b>
+        </span>
+      ))}
+      <span className="systems-tile systems-tile-total">
+        <strong><CountUp value={solutions.length} /></strong>
+        <b>ready to deploy</b>
+      </span>
+    </div>
+  )
+}
+
+function PanelVisual({ kind }) {
+  if (kind === 'strategy') return <img src={strategyImageSrc} alt="AI Catlyst strategists reviewing a roadmap with a client team" width="1424" height="819" loading="lazy" decoding="async" />
+  if (kind === 'contact') return <SystemsGridVisual />
+  return (
+    <ul className="panel-checklist is-animated" aria-hidden="true">
+      {governancePillars.map(([title, text, icon], i) => (
+        <li key={title} style={{ '--i': i }}>
+          <Icon name={icon} />
+          <div>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </div>
+          <em className="checklist-state"><LucideCheck strokeWidth={3} /></em>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function AdvisoryVisual({ index }) {
+  const kinds = ['strategy', 'roadmap', 'governance']
+  if (kinds[index] === 'strategy') return <RoadmapVisual compact />
+  if (kinds[index] === 'governance') return <PanelVisual kind="governance" />
+  return (
+    <ol className="panel-flow" aria-hidden="true">
+      {['Map current workflow', 'Find cost leakage', 'Design the AI layer', 'Integrate without downtime'].map((step, i) => (
+        <li key={step} style={{ '--d': `${i * 90}ms` }}><span>{String(i + 1).padStart(2, '0')}</span>{step}</li>
+      ))}
+    </ol>
+  )
+}
+
+function StackPanels({ label, title, panels }) {
+  return (
+    <section className="section stack-section">
+      <div className="wrapper">
+        <SectionHeader label={label} title={title} />
+        <div className="stack">
+          {panels.map((panel, index) => {
+            const [lead, rest] = splitLead(panel.text)
+            return (
+              <article className={`stack-panel tone-${panel.tone} ${index % 2 ? 'is-flipped' : ''}`} key={panel.title} data-reveal>
+                <div className="stack-copy">
+                  <p className="stack-label"><b>{String(index + 1).padStart(2, '0')}</b><span>{panel.label}</span></p>
+                  <h3>{panel.title}</h3>
+                  <p><strong>{lead}</strong>{rest ? ` ${rest}` : ''}</p>
+                  <ul className="stack-points">
+                    {panel.points.map((point) => <li key={point}><Icon name="tick" />{point}</li>)}
+                  </ul>
+                  {panel.href && <a className="text-link" href={panel.href}>{panel.cta} <span aria-hidden="true">&rarr;</span></a>}
+                </div>
+                <div className={`stack-visual ${panel.image ? `is-${panel.image}` : ''}`}>
+                  {panel.visual || <PanelVisual kind={panel.image} />}
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SectionHeader({ label, title, text }) {
+  return (
+    <div className="section-header" data-reveal>
+      {label && <p className="label">{label}</p>}
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </div>
   )
 }
 
-const triadTones = ['indigo', 'blue', 'violet']
-const triadIcons = ['target', 'workflow', 'node']
+const triadSkills = [
+  ['Cash flow', 'Cost structure', 'Financial discipline'],
+  ['Process mapping', 'Integration', 'Zero disruption'],
+  ['AI data systems', 'Automation', 'Structured LLMs'],
+]
 
 function Triad() {
   return (
     <section className="section triad-section">
-      <div className="wrapper triad-layout">
-        <div className="triad-intro">
-          <h2>The Core Triad.</h2>
-          <p>Business transformation requires commercial discipline, enterprise architecture, and next-gen technology working as one integrated delivery system.</p>
-        </div>
-        <div className="triad-list">
+      <div className="wrapper">
+        <SectionHeader label="How we're built" title="The core triad." text="Business transformation needs commercial discipline, enterprise architecture, and modern technology working as one delivery team." />
+        <div className="triad-cards">
           {triad.map(([, title, text], index) => {
             const [kicker, role] = title.split(/:\s+/)
             const [lead, rest] = splitLead(text)
             return (
-              <Reveal as="article" delay={index * 0.12} className={`triad-row tone-${triadTones[index]}`} key={title}>
-                <div className="triad-row-head">
-                  <i><Icon name={triadIcons[index]} /></i>
-                  <div>
-                    <span className="triad-tag">{kicker}</span>
-                    <h3>{role}</h3>
-                  </div>
-                </div>
+              <article className="triad-card" key={title} data-reveal style={{ '--d': `${index * 110}ms` }}>
+                <span className="triad-tag">{kicker.replace(/^The\s+/, '')}</span>
+                <h3>{role}</h3>
                 <p><strong>{lead}</strong> {rest}</p>
-              </Reveal>
+                <ul className="triad-skills">
+                  {triadSkills[index].map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
+              </article>
             )
           })}
         </div>
@@ -771,19 +1163,16 @@ function OperatingJourney() {
   return (
     <section className="section journey-section">
       <div className="wrapper">
-        <SectionHeader title="Operating Journey" />
-        <Reveal className="journey-track">
-          <div className="journey-line" />
-          <div className="journey-steps">
-            {journey.map(([title, text], index) => (
-              <article key={title} style={{ '--step': index }}>
-                <span className="journey-circle">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+        <SectionHeader label="Operating journey" title="Four stages, from first audit to compounding returns." />
+        <ol className="journey-steps" data-reveal>
+          {journey.map(([title, text], index) => (
+            <li key={title}>
+              <span className="journey-index">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -793,12 +1182,30 @@ function ExpertPartnership() {
   return (
     <section className="section validation-section">
       <div className="wrapper validation-panel">
-        <div>
-          <h2>Sector-Agnostic by Design. Expert-Driven by Partnership.</h2>
+        <div className="validation-copy" data-reveal>
+          <p className="label">Partnership</p>
+          <h2>Sector-agnostic by design. Expert-driven by partnership.</h2>
+          <p>We don&rsquo;t claim to understand your market better than you do. We build around the people who already know it, then add what they don&rsquo;t have time to build themselves.</p>
         </div>
-        <div>
-          <p>We do not claim to understand your unique daily market mechanics better than you do. Instead, we rely completely on the reliable insights of your own internal domain experts, the leaders who intimately understand your customers and specific legacy operational bottlenecks.</p>
-          <p>Our core mastery is injecting world-class commercial strategy, flawless solutions architecture, and next-gen AI tools around your specific knowledge base. We audit your existing processes to manufacture unshakeable bottom-line efficiencies and secure quick, measurable ROI.</p>
+        <div className="handshake" data-reveal style={{ '--d': '120ms' }}>
+          <div className="handshake-col">
+            <span>Your experts bring</span>
+            <ul>
+              <li>Customer knowledge</li>
+              <li>Market mechanics</li>
+              <li>Operational bottlenecks</li>
+            </ul>
+          </div>
+          <div className="handshake-plus" aria-hidden="true">+</div>
+          <div className="handshake-col is-ours">
+            <span>AI Catlyst brings</span>
+            <ul>
+              <li>Commercial strategy</li>
+              <li>Solutions architecture</li>
+              <li>Proven AI systems</li>
+            </ul>
+          </div>
+          <p className="handshake-result">Measurable efficiencies and a return you can see quickly.</p>
         </div>
       </div>
     </section>
@@ -809,36 +1216,35 @@ function StrategySequencer() {
   return (
     <section className="section strategy-lane-section">
       <div className="wrapper strategy-lane">
-        <SectionHeader title="Every recommendation moves through a clear decision lane." text="A premium AI roadmap should be easy for leadership to understand, fund, and sequence." />
-        <Reveal><StrategyDecisionMatrix /></Reveal>
+        <SectionHeader label="Prioritisation" title="Every recommendation moves through a clear decision lane." text="An AI roadmap should be easy for leadership to understand, fund, and sequence." />
+        <StrategyDecisionMatrix />
       </div>
     </section>
   )
 }
 
 const governancePillars = [
-  ['target', 'Human approval', 'Nothing ships without a person signing off on the outcome.'],
-  ['shield', 'Data privacy', 'Encrypted access paths keep sensitive records visible only to the people who need them.'],
-  ['node', 'Access roles', 'Team-level visibility means each person sees only what their role requires.'],
-  ['check', 'Compliance evidence', 'Every decision is logged, so audits and executive sign-off are straightforward.'],
+  ['Human approval', 'Nothing ships without a person signing off on the outcome.', 'check'],
+  ['Data privacy', 'Encrypted access paths keep sensitive records visible only to the people who need them.', 'lock'],
+  ['Access roles', 'Team-level visibility means each person sees only what their role requires.', 'users'],
+  ['Compliance evidence', 'Every decision is logged, so audits and executive sign-off are straightforward.', 'file'],
 ]
 
 function GovernanceLab() {
   return (
-    <section className="section governance-lab-section">
-      <div className="wrapper governance-lab">
-        <div className="governance-lab-intro">
+    <section className="section governance-section">
+      <div className="wrapper">
+        <div className="governance-intro" data-reveal>
           <div>
+            <p className="label">Governance</p>
             <h2>Governance that keeps AI useful, secure, and commercially accountable.</h2>
           </div>
-          <div>
-            <p>{advisory[2][1]}</p>
-          </div>
+          <p>{advisory[2][1]}</p>
         </div>
         <div className="governance-pillars">
-          {governancePillars.map(([icon, title, text]) => (
-            <article key={title} className="governance-pillar">
-              <i><Icon name={icon} /></i>
+          {governancePillars.map(([title, text, icon]) => (
+            <article key={title} className="governance-pillar" data-reveal>
+              <i className="pillar-icon"><Icon name={icon} /></i>
               <h3>{title}</h3>
               <p>{text}</p>
             </article>
@@ -849,24 +1255,44 @@ function GovernanceLab() {
   )
 }
 
-function SolutionsPreview({ openInquiry }) {
+function SolutionMark({ item }) {
+  const [name, , , , , logo] = item
+  if (logo) return <span className="solution-mark is-logo"><img src={logo} alt={`${name} logo`} loading="lazy" decoding="async" /></span>
+  return <span className="solution-mark"><Icon name={solutionIcons[name] || 'node'} /></span>
+}
+
+const featuredSystems = ['Aircall', 'Veeam', 'esave.ai', 'Arrivo', 'RaechalAI', 'AIC Sales Grow', 'AIC Fin Master', 'AIC Comms Grow']
+
+function SolutionsBento({ openInquiry }) {
   const [active, setActive] = useState(null)
+  const items = featuredSystems.map((name) => solutions.find((item) => item[0] === name)).filter(Boolean)
+  const counts = ['growth', 'efficiency'].map((key) => solutions.filter((item) => item[4] === key).length)
   return (
-    <section className="section">
+    <section className="section bento-section">
       <div className="wrapper">
         <div className="section-split">
-          <SectionHeader title="Ready to Deploy Solutions" text="Strategy handles the complex architecture; our ready-to-run solutions deliver immediate, practical outcomes. Tap a system to see what it does." />
-          <a className="button secondary" href="/solutions/">Explore all systems</a>
+          <SectionHeader label="Ready to deploy" title="Systems that start paying back in weeks, not years." text="Strategy handles the architecture. These ready-to-run systems deliver the practical outcomes. Select one to see what it does." />
         </div>
-        <div className="solution-chip-grid">
-          {solutions.map((item, index) => (
-            <button type="button" className="solution-chip" key={item[0]} onClick={() => setActive(item)}>
-              <i className={item[5] ? 'icon-logo' : undefined}>
-                {item[5] ? <img src={item[5]} alt={`${item[0]} logo`} /> : <Icon name={solutionIcons[index] || 'node'} />}
-              </i>
+        <div className="bento">
+          <a className="bento-feature" href="/solutions/" data-reveal>
+            <span className="bento-feature-label">The library</span>
+            <strong className="bento-count"><CountUp value={solutions.length} /></strong>
+            <span className="bento-feature-title">ready-to-deploy systems</span>
+            <span className="bento-split">
+              <span><b><CountUp value={counts[0]} /></b> growth</span>
+              <span><b><CountUp value={counts[1]} /></b> efficiency</span>
+            </span>
+            <span className="bento-feature-logos" aria-hidden="true">
+              {solutions.filter((item) => item[5]).map((item) => <img key={item[0]} src={item[5]} alt="" loading="lazy" decoding="async" />)}
+            </span>
+            <span className="bento-feature-cta">Explore all systems <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          {items.map((item, index) => (
+            <button type="button" className="bento-tile" key={item[0]} data-reveal style={{ '--d': `${(index % 4) * 70}ms` }} onClick={() => setActive(item)}>
+              <SolutionMark item={item} />
               <strong>{item[0]}</strong>
               <em>{item[2]}</em>
-              <b className="solution-chip-plus" aria-hidden="true">+</b>
+              <LucideArrowUpRight className="bento-arrow" strokeWidth={1.75} aria-hidden="true" />
             </button>
           ))}
         </div>
@@ -876,17 +1302,15 @@ function SolutionsPreview({ openInquiry }) {
   )
 }
 
-function AdvisoryCard({ title, text, deliverable, index }) {
+function AdvisoryCard({ title, text, deliverable }) {
   const [lead, rest] = splitLead(text)
-  const iconName = ['target', 'workflow', 'shield'][index] || 'node'
   return (
-    <article className="advisory-card">
-      <i className="advisory-icon"><Icon name={iconName} /></i>
+    <article className="advisory-card" data-reveal>
       <h3>{title}</h3>
       <p><strong>{lead}</strong> {rest}</p>
       <div className="advisory-deliverable">
         <span>Deliverables</span>
-        <ul className="advisory-chip-list">
+        <ul>
           {splitList(deliverable).map((item) => <li key={item}>{item}</li>)}
         </ul>
       </div>
@@ -894,18 +1318,13 @@ function AdvisoryCard({ title, text, deliverable, index }) {
   )
 }
 
-function SolutionCard({ item, index }) {
-  const [name, , purpose, text, , logo] = item
-  const iconName = solutionIcons[index] || 'node'
+function SolutionCard({ item }) {
+  const [name, , purpose, text] = item
   const [lead, rest] = splitLead(text)
 
   return (
-    <article className="solution-card">
-      <div className="solution-top">
-        <i className={logo ? 'icon-logo' : undefined}>
-          {logo ? <img src={logo} alt={`${name} logo`} /> : <Icon name={iconName} />}
-        </i>
-      </div>
+    <article className="solution-card" id={slugify(name)} data-reveal>
+      <SolutionMark item={item} />
       <h3>{name}</h3>
       <p className="solution-purpose-line">{purpose}</p>
       <p className="solution-benefit-line">{lead}</p>
@@ -914,40 +1333,24 @@ function SolutionCard({ item, index }) {
   )
 }
 
-function CategoryBanner({ title, text, count, tone, icon }) {
-  return (
-    <div className={`category-banner tone-${tone}`}>
-      <div className="category-banner-icon"><Icon name={icon} /></div>
-      <div className="category-banner-copy">
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </div>
-      <span className="category-banner-count">{count} systems</span>
-    </div>
-  )
-}
-
 function SolutionsGroups() {
   const groups = [
-    { key: 'growth', title: 'Growth', text: 'Systems that help you bring in more business.', icon: 'lead' },
-    { key: 'efficiency', title: 'Efficiency', text: 'Systems that save time and reduce cost.', icon: 'finance' },
+    { key: 'growth', title: 'Growth', text: 'Systems that help you bring in more business.' },
+    { key: 'efficiency', title: 'Efficiency', text: 'Systems that save time and reduce cost.' },
   ]
   return (
     <div className="solutions-groups">
       {groups.map((group) => {
         const items = solutions.filter((item) => item[4] === group.key)
         return (
-          <div className={`solutions-group tone-${group.key}`} key={group.key}>
-            <CategoryBanner title={group.title} text={group.text} count={items.length} tone={group.key} icon={group.icon} />
+          <div className="solutions-group" key={group.key}>
+            <div className="category-head" data-reveal>
+              <h3>{group.title}</h3>
+              <p>{group.text}</p>
+              <span>{items.length} systems</span>
+            </div>
             <div className="solution-grid">
-              {items.map((item, i) => {
-                const index = solutions.indexOf(item)
-                return (
-                  <Reveal as="div" delay={i * 0.06} key={item[0]}>
-                    <SolutionCard item={item} index={index} />
-                  </Reveal>
-                )
-              })}
+              {items.map((item) => <SolutionCard item={item} key={item[0]} />)}
             </div>
           </div>
         )
@@ -956,36 +1359,70 @@ function SolutionsGroups() {
   )
 }
 
-function SolutionSelector() {
-  const pressureMap = [
-    ['Revenue', 'AIC Sales Grow, AIC Qual Leads, AIC Lead Magnet LinkedIn', 'Pipeline speed', 'pipeline'],
-    ['Marketing', 'AIC Media Grow, AIC Web Moderniser, RaechalAI', 'Campaign output', 'media'],
-    ['Operations', 'AIC Comms Grow, AIC Data Access, Aircall, Arrivo', 'Workflow memory', 'workflow'],
-    ['Finance', 'AIC Fin Master, esave.ai', 'Expense control', 'finance'],
-  ]
+const pressureMap = [
+  ['Revenue', 'Leads go cold, follow-up is slow, and the pipeline depends on manual effort.', ['AIC Sales Grow', 'AIC Qual Leads', 'AIC Lead Magnet LinkedIn'], 'Pipeline speed'],
+  ['Marketing', 'Content and ads take too long to produce, and the website under-performs.', ['AIC Media Grow', 'AIC Web Moderniser', 'RaechalAI'], 'Campaign output'],
+  ['Operations', 'Knowledge lives in people\'s heads, calls get missed, and data is exposed.', ['AIC Comms Grow', 'AIC Data Access', 'Aircall', 'Arrivo', 'Veeam'], 'Workflow memory'],
+  ['Finance', 'Costs creep up unnoticed and cash flow is hard to see ahead.', ['AIC Fin Master', 'esave.ai'], 'Expense control'],
+]
+
+function PressureExplorer() {
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const [ref, inView] = useInView({ threshold: 0.3 })
+
+  useEffect(() => {
+    if (!auto || !inView || prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setActive((current) => (current + 1) % pressureMap.length), 4200)
+    return () => clearInterval(timer)
+  }, [auto, inView])
+
+  const choose = (index) => {
+    setAuto(false)
+    setActive(index)
+  }
+
+  const [title, problem, systems, outcome] = pressureMap[active]
+  const matched = systems.map((name) => solutions.find((item) => item[0] === name)).filter(Boolean)
 
   return (
-    <section className="section solution-selector-section">
-      <div className="wrapper selector-panel">
-        <div>
-          <h2>Pick the business pressure. The right system becomes obvious.</h2>
-        </div>
-        <div className="solution-fit-board">
-          <div className="fit-board-head">
-            <span>Business pressure</span>
-            <span>Matched AIC systems</span>
-            <span>Operating outcome</span>
+    <section className="section selector-section">
+      <div className="wrapper" ref={ref}>
+        <SectionHeader label="Find your fit" title="Pick the business pressure. The right system becomes obvious." />
+        <div className="explorer" data-reveal>
+          <div className="explorer-tabs" role="tablist" aria-label="Business pressure">
+            {pressureMap.map(([name], index) => (
+              <button
+                key={name}
+                type="button"
+                role="tab"
+                aria-selected={index === active}
+                className={`explorer-tab ${index === active ? 'is-active' : ''} ${index === active && auto && inView ? 'is-timed' : ''}`}
+                onClick={() => choose(index)}
+              >
+                <span>{name}</span>
+                <i aria-hidden="true" />
+              </button>
+            ))}
           </div>
-          {pressureMap.map(([title, systems, outcome, icon]) => (
-            <article className="fit-row" key={title}>
-              <div>
-                <Icon name={icon} />
-                <h3>{title}</h3>
-              </div>
-              <p>{systems}</p>
-              <strong>{outcome}</strong>
-            </article>
-          ))}
+          <div className="explorer-panel" role="tabpanel" key={title}>
+            <div className="explorer-summary">
+              <p className="label">{title}</p>
+              <h3>{problem}</h3>
+              <p className="explorer-outcome">Outcome: <strong>{outcome}</strong></p>
+            </div>
+            <ul className="explorer-systems">
+              {matched.map((item, index) => (
+                <li key={item[0]} style={{ '--d': `${index * 70}ms` }}>
+                  <SolutionMark item={item} />
+                  <div>
+                    <strong>{item[0]}</strong>
+                    <span>{item[2]}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -993,70 +1430,48 @@ function SolutionSelector() {
 }
 
 function ImplementationSprint() {
+  const steps = [
+    ['Scope', 'Agree integration boundaries and what success looks like.'],
+    ['Secure', 'Check every data pipeline before anything connects.'],
+    ['Govern', 'Set approval controls and who can see what.'],
+    ['Launch', 'Go live with zero downtime on your existing systems.'],
+  ]
   return (
-    <section className="section risk-section">
-      <div className="wrapper risk-banner sprint-banner">
-        <div className="risk-banner-copy">
-          <h2>How We Roll It Out</h2>
-          <p>Every new system launches with a careful, hands-on rollout. Our Solution Transformers manage all integration points directly, ensuring zero legacy system downtime and verified data security pipelines.</p>
+    <section className="section rollout-section">
+      <div className="wrapper rollout-panel">
+        <div className="rollout-copy" data-reveal>
+          <p className="label">Rollout</p>
+          <h2>How we roll it out.</h2>
+          <p>Every new system launches with a careful, hands-on rollout. Our Solution Transformers manage every integration point directly, so your existing systems stay up and your data stays secure.</p>
         </div>
-        <RiskGovernanceVisual />
+        <ol className="rollout-steps" data-reveal>
+          {steps.map(([title, text], index) => (
+            <li key={title}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
 }
 
-function CtaVisual() {
-  const particles = Array.from({ length: 8 }, (_, i) => i + 1)
+function ClosingCta({ openInquiry, title, text }) {
   return (
-    <div className="cta-visual" aria-hidden="true">
-      <div className="cta-visual-blob blob-a" />
-      <div className="cta-visual-blob blob-b" />
-      <svg className="cta-wave" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path className="cta-wave-track" d="M0,112 C40,64 72,142 112,92 C152,42 182,120 222,72 C252,36 282,88 320,58" />
-        <path className="cta-wave-pulse" d="M0,112 C40,64 72,142 112,92 C152,42 182,120 222,72 C252,36 282,88 320,58" />
-      </svg>
-      {particles.map((i) => <span key={i} className={`cta-particle p-${i}`} />)}
-    </div>
-  )
-}
-
-function HomeCta({ openInquiry }) {
-  return (
-    <section className="section">
-      <div className="wrapper cta-panel cta-panel-visual">
-        <div className="cta-panel-content">
-          <h2>Ready to Put AI to Work for Your Business?</h2>
-          <p>No complexity, no confusion. Just direct growth and real cost-savings, engineered by seasoned specialists.</p>
-          <button className="button primary" type="button" onClick={() => openInquiry()}>Talk to Our Experts</button>
+    <section className="section cta-section">
+      <div className="wrapper cta-panel" data-reveal>
+        <div className="cta-copy">
+          <h2>{title}</h2>
+          <p>{text}</p>
         </div>
-        <CtaVisual />
-      </div>
-    </section>
-  )
-}
-
-function StrategyCta() {
-  return (
-    <section className="section">
-      <div className="wrapper cta-panel strategy-cta">
-        <div>
-          <p>{meta.strategy.text}</p>
+        <div className="cta-actions">
+          <button className="button light" type="button" onClick={() => openInquiry()}>Talk to an expert</button>
+          <a className="cta-phone" href="tel:+6498757733">or call 09 875 7733</a>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function SolutionsCta({ openInquiry }) {
-  return (
-    <section className="section">
-      <div className="wrapper cta-panel solutions-cta">
-        <div>
-          <h2>Choose the area of your business creating the most pressure, and we'll help you find the right system to improve it.</h2>
-          <p>{meta.solutions.text}</p>
-        </div>
-        <button className="button primary" type="button" onClick={() => openInquiry()}>Talk to experts</button>
       </div>
     </section>
   )
@@ -1067,7 +1482,8 @@ const iconMap = {
   media: LucideClapperboard,
   web: LucideGlobe,
   lead: LucideUserPlus,
-  memory: LucideBrain,
+  memory: LucideMessages,
+  data: LucideDatabase,
   finance: LucideLineChart,
   search: LucideSearch,
   check: LucideBadgeCheck,
@@ -1075,10 +1491,13 @@ const iconMap = {
   shield: LucideShieldCheck,
   target: LucideTarget,
   workflow: LucideWorkflow,
-  spark: LucideSparkles,
   quote: LucideQuote,
   phone: LucidePhone,
   pin: LucideMapPin,
+  lock: LucideLock,
+  users: LucideUsers,
+  file: LucideFileCheck,
+  tick: LucideCheck,
 }
 
 // LinkedIn is a trademarked brand mark, not a generic UI glyph, so it's kept
@@ -1097,205 +1516,266 @@ function LinkedinMark(props) {
 function Icon({ name }) {
   if (name === 'linkedin') return <LinkedinMark className="icon" aria-hidden="true" />
   const IconComponent = iconMap[name] || LucideNetwork
-  return <IconComponent className="icon" strokeWidth={1.75} aria-hidden="true" />
+  return <IconComponent className="icon" strokeWidth={1.5} aria-hidden="true" />
+}
+
+const activityFeed = [
+  ['Aircall', 'After-hours call answered, summarised and logged to the CRM'],
+  ['AIC Sales Grow', 'New enquiry scored and a tailored reply drafted'],
+  ['AIC Fin Master', 'Duplicate supplier charge flagged for review'],
+  ['Veeam', 'Backup verified and a clean recovery point locked'],
+  ['esave.ai', 'Building energy schedule optimised overnight'],
+  ['AIC Comms Grow', 'Meeting decisions turned into tracked tasks'],
+]
+
+function useCycle(length, interval = 2800) {
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setIndex((current) => (current + 1) % length), interval)
+    return () => clearInterval(timer)
+  }, [length, interval])
+  return index
+}
+
+function PartnerStrip() {
+  const partners = solutions.filter((item) => item[5])
+  const counts = ['growth', 'efficiency'].map((key) => solutions.filter((item) => item[4] === key).length)
+  return (
+    <div className="partner-panel">
+      <dl className="partner-stats">
+        <div><dt>Systems</dt><dd><CountUp value={solutions.length} /></dd></div>
+        <div><dt>Growth</dt><dd><CountUp value={counts[0]} /></dd></div>
+        <div><dt>Efficiency</dt><dd><CountUp value={counts[1]} /></dd></div>
+      </dl>
+      <div className="partner-logos-wrap">
+        <p className="partner-caption">Includes partner platforms</p>
+        <ul className="partner-logos">
+          {partners.map(([name, , , , , logo]) => (
+            <li key={name}><img src={logo} alt={name} loading="eager" decoding="async" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function ActivityCard({ className = '' }) {
+  const index = useCycle(activityFeed.length)
+  const [system, event] = activityFeed[index]
+  const item = solutions.find((entry) => entry[0] === system)
+  return (
+    <div className={`orbit-feed ${className}`} key={system} aria-hidden="true">
+      {item && <SolutionMark item={item} />}
+      <div>
+        <strong>{system}</strong>
+        <span>{event}</span>
+      </div>
+    </div>
+  )
 }
 
 function HomeVisual() {
   return (
-    <div className="home-hero-visual">
-      <img src={heroImageSrc} alt="Diverse, confident founders and business owners supported by AI" width="1258" height="959" loading="eager" decoding="async" />
+    <div className="photo-visual photo-home">
+      <span className="photo-glow" aria-hidden="true" />
+      <div className="hero-image-drift">
+        <img src={heroImageSrc} alt="Business owners and founders AI Catlyst works with" width="1258" height="959" loading="eager" decoding="async" fetchPriority="high" />
+      </div>
+      <ActivityCard className="photo-feed" />
+      <div className="orbit-badge photo-badge" aria-hidden="true">
+        <b><CountUp value={solutions.length} /></b>
+        <span>systems connected</span>
+      </div>
+    </div>
+  )
+}
+
+function SystemsMarquee() {
+  const row = (hidden) => (
+    <ul className="marquee-row" aria-hidden={hidden || undefined}>
+      {solutions.map((item) => (
+        <li key={item[0]}>
+          <SolutionMark item={item} />
+          <span>{item[0]}</span>
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <section className="marquee-section" aria-label="Systems we deploy">
+      <div className="wrapper marquee-head">
+        <p>Systems we deploy and support</p>
+        <a href="/solutions/">View all {solutions.length} &rarr;</a>
+      </div>
+      <div className="marquee">
+        <div className="marquee-track">
+          {row(false)}
+          {row(true)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function RoadmapVisual({ compact = false }) {
+  const stages = ['Audit', 'Architect', 'Deploy', 'Compound']
+  return (
+    <div className={`roadmap-visual ${compact ? 'is-compact' : ''}`} aria-hidden="true">
+      <div className="roadmap-head">
+        <span className="roadmap-dot" />
+        <strong>AI roadmap</strong>
+        <em>Return over time</em>
+      </div>
+      <div className="roadmap-chart">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="roadmap-line" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stopColor="#0078c8" />
+              <stop offset="55%" stopColor="#1c1c8e" />
+              <stop offset="100%" stopColor="#833ac6" />
+            </linearGradient>
+            <linearGradient id="roadmap-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#0047a0" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#0047a0" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[40, 80, 120, 160].map((y) => <line key={y} className="roadmap-grid" x1="0" x2="400" y1={y} y2={y} />)}
+          <path className="roadmap-area" d="M0,178 C60,176 90,170 130,150 C180,124 210,128 250,96 C300,58 340,44 400,18 L400,200 L0,200 Z" fill="url(#roadmap-fill)" />
+          <path className="roadmap-line" d="M0,178 C60,176 90,170 130,150 C180,124 210,128 250,96 C300,58 340,44 400,18" stroke="url(#roadmap-line)" pathLength="1" />
+        </svg>
+        {stages.map((stage, i) => (
+          <span className="roadmap-stage" key={stage} style={{ '--x': `${12 + i * 25}%`, '--y': `${[86, 70, 46, 20][i]}%`, '--d': `${0.6 + i * 0.55}s` }}>
+            <i />
+            <b>{stage}</b>
+          </span>
+        ))}
+      </div>
+      <div className="roadmap-bars">
+        {[['Growth value', 86], ['Cost removal', 72], ['Risk exposure', 38]].map(([label, value], i) => (
+          <div key={label} style={{ '--v': `${value}%`, '--d': `${1.2 + i * 0.25}s` }}>
+            <span>{label}</span>
+            <i><b /></i>
+          </div>
+        ))}
+      </div>
+      {!compact && <div className="roadmap-chip"><Icon name="tick" /> Investment sequence ranked</div>}
     </div>
   )
 }
 
 function StrategyVisual() {
   return (
-    <div className="strategy-hero-visual">
-      <img src={strategyImageSrc} alt="AI Catlyst strategists reviewing a roadmap and ROI metrics with a client team" width="1424" height="819" loading="eager" decoding="async" />
-    </div>
-  )
-}
-
-function SystemsMap() {
-  const preview = solutions.slice(0, 5)
-  return (
-    <div className="visual-panel systems-console">
-      <div className="growth-header">
-        <span className="growth-header-icon"><Icon name="spark" /></span>
-        Deployment status
-      </div>
-      <div className="console-list">
-        {preview.map(([name, , purpose, , tone], index) => (
-          <div className={`console-row tone-${tone}`} key={name} style={{ '--i': index }}>
-            <span className="console-status" />
-            <div className="console-copy">
-              <strong className="console-name">{name}</strong>
-              <small className="console-purpose">{purpose}</small>
-            </div>
-            <span className="console-tag">Live</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// Rounded elbow connector (drop → bend → run → bend → drop), like a circuit
-// trace, instead of a raw diagonal line — reads as engineered, not sketched.
-function elbowPath(x1, y1, x2, y2) {
-  const bendY = (y1 + y2) / 2
-  const r = Math.min(9, Math.abs(x2 - x1) / 2)
-  const dir = x2 > x1 ? 1 : x2 < x1 ? -1 : 0
-  if (dir === 0 || r < 1) return `M${x1},${y1} L${x2},${y2}`
-  return `M${x1},${y1} L${x1},${bendY - r} Q${x1},${bendY} ${x1 + dir * r},${bendY} L${x2 - dir * r},${bendY} Q${x2},${bendY} ${x2},${bendY + r} L${x2},${y2}`
-}
-
-function FlowFan({ points, direction }) {
-  // The SVG stretches non-uniformly to fill its box (preserveAspectRatio
-  // "none"), which is fine for line paths but would distort <circle> nodes
-  // into ellipses — so the connector dots are plain HTML, positioned by the
-  // same percentages, sitting on top of the SVG instead of inside it.
-  const outerY = direction === 'in' ? '3%' : '97%'
-  const coreY = direction === 'in' ? '97%' : '3%'
-  return (
-    <div className="flow-fan" aria-hidden="true">
-      <svg viewBox="0 0 100 64" preserveAspectRatio="none">
-        {points.map((x, index) => {
-          const d = direction === 'in' ? elbowPath(x, 2, 50, 62) : elbowPath(50, 2, x, 62)
-          return (
-            <g key={x}>
-              <path className="flow-fan-track" d={d} vectorEffect="non-scaling-stroke" />
-              <path className="flow-fan-pulse" d={d} vectorEffect="non-scaling-stroke" style={{ animationDelay: `${index * 0.22}s` }} />
-            </g>
-          )
-        })}
-      </svg>
-      {points.map((x) => (
-        <i key={x} className="flow-fan-node" style={{ left: `${x}%`, top: outerY }} />
-      ))}
-      <i className="flow-fan-node flow-fan-node-core" style={{ left: '50%', top: coreY }} />
+    <div className="photo-visual photo-strategy">
+      <span className="photo-glow" aria-hidden="true" />
+      <img src={strategyImageSrc} alt="AI Catlyst strategists reviewing a roadmap with a client team" width="1424" height="819" loading="eager" decoding="async" fetchPriority="high" />
+      <div className="photo-roadmap"><RoadmapVisual compact /></div>
     </div>
   )
 }
 
 function StrategyDecisionMatrix() {
-  const inputs = ['Pressure', 'ROI score', 'Risk gate', 'Launch order']
-  const outputs = ['Growth value', 'Cost removal', 'Risk exposure']
-  const inXs = inputs.map((_, index) => ((index + 0.5) / inputs.length) * 100)
-  const outXs = outputs.map((_, index) => ((index + 0.5) / outputs.length) * 100)
-  return (
-    <div className="decision-matrix roadmap-cockpit" aria-hidden="true">
-      <span className="cockpit-label">Signals in</span>
-      <div className="cockpit-lane">
-        {inputs.map((item, index) => (
-          <span key={item} style={{ '--step': index }}><b>{String(index + 1).padStart(2, '0')}</b>{item}</span>
-        ))}
-      </div>
-      <FlowFan points={inXs} direction="in" />
-      <div className="cockpit-core">
-        <span className="cockpit-core-ring" aria-hidden="true">
-          <Icon name="target" />
-        </span>
-        <strong>Roadmap engine</strong>
-        <small>ranked investment sequence</small>
-      </div>
-      <FlowFan points={outXs} direction="out" />
-      <span className="cockpit-label">Prioritized output</span>
-      <div className="cockpit-bars">
-        {outputs.map((item, index) => (
-          <span key={item}><small>{item}</small><i><b style={{ '--score': `${86 - index * 14}%` }} /></i></span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function RiskGovernanceVisual() {
-  const steps = [
-    ['Scope', 'Integration boundaries'],
-    ['Secure', 'Data pipeline checks'],
-    ['Govern', 'Approval controls'],
-    ['Launch', 'Zero downtime'],
+  const inputs = [
+    ['Pressure', 'Where the business is losing time, money, or customers.'],
+    ['ROI score', 'Expected return against the cost to build and run.'],
+    ['Risk gate', 'Data, compliance, and operational exposure.'],
+    ['Launch order', 'What ships first so early wins fund the rest.'],
   ]
+  const outputs = [['Growth value', 86], ['Cost removal', 72], ['Risk exposure', 38]]
   return (
-    <div className="risk-governance-visual" aria-hidden="true">
-      <span className="risk-visual-label">
-        <Icon name="shield" />
-        Secure, guided launch
-      </span>
-      <div className="risk-steps">
-        {steps.map(([title, text], index) => (
-          <div className="risk-step" key={title}>
-            <i>{String(index + 1).padStart(2, '0')}</i>
+    <div className="decision-board" data-reveal>
+      <ol className="decision-inputs">
+        {inputs.map(([title, text], index) => (
+          <li key={title}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
             <div>
               <strong>{title}</strong>
-              <small>{text}</small>
+              <p>{text}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
-  )
-}
-
-function ContactVisual() {
-  return (
-    <div className="contact-panel">
-      <div className="contact-glow" />
-      <img
-        className="contact-image"
-        src={contactImageSrc}
-        alt="A diverse team of AI Catlyst experts, ready to help with your business"
-        width="1187"
-        height="719"
-        loading="eager"
-        decoding="async"
-      />
-    </div>
-  )
-}
-
-function SolutionInfoModal({ item, onClose, openInquiry }) {
-  useEffect(() => {
-    if (!item) return undefined
-    document.body.classList.add('modal-open')
-    const onKey = (event) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.classList.remove('modal-open')
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [item, onClose])
-
-  if (!item) return null
-  const [name, , purpose, text] = item
-
-  return (
-    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="solution-info-title">
-      <button className="modal-backdrop" type="button" aria-label="Close" onClick={onClose} />
-      <div className="modal-panel solution-info-panel">
-        <button className="modal-close" type="button" aria-label="Close" onClick={onClose}>×</button>
-        <h2 id="solution-info-title">{name}</h2>
-        <p className="solution-info-purpose">{purpose}</p>
-        <p>{text}</p>
-        <div className="modal-actions solution-info-actions">
-          <button className="button primary" type="button" onClick={() => { onClose(); openInquiry(name) }}>Deploy {name}</button>
+      </ol>
+      <div className="decision-output">
+        <p className="label">Example output</p>
+        <h3>A ranked investment sequence</h3>
+        <p>Each initiative is scored the same way, so leadership can compare options side by side.</p>
+        <div className="decision-bars">
+          {outputs.map(([label, score]) => (
+            <div key={label}>
+              <span><small>{label}</small><b><CountUp value={score} /></b></span>
+              <i><b style={{ '--score': `${score}%` }} /></i>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   )
 }
 
-function InquiryModal({ open, initialSolution, onClose }) {
-  const [selected, setSelected] = useState(() => initialSolution ? [initialSolution] : [])
-  const [note, setNote] = useState('')
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle')
-  const solutionNames = useMemo(() => solutions.map(([name]) => name), [])
+const chatScript = [
+  ['them', 'Our team loses hours every week on manual follow-up.'],
+  ['us', 'That sounds like a pipeline problem. AIC Sales Grow and AIC Qual Leads are a strong fit.'],
+  ['them', 'Can we start small and see results first?'],
+  ['us', 'Yes. We scope every engagement around outcomes, not lock-in.'],
+]
 
+function ChatVisual({ compact = false }) {
+  const [step, setStep] = useState(prefersReducedMotion() ? chatScript.length : 0)
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setStep((current) => (current >= chatScript.length + 2 ? 0 : current + 1)), 1700)
+    return () => clearInterval(timer)
+  }, [])
+  const shown = chatScript.slice(0, Math.min(step, chatScript.length))
+  const typing = step < chatScript.length
+  return (
+    <div className={`chat-visual ${compact ? 'is-compact' : ''}`} aria-hidden="true">
+      <div className="chat-window">
+        <div className="chat-head">
+          <span className="chat-avatar"><img src={markSrc} alt="" width="40" height="40" /></span>
+          <div>
+            <strong>AI Catlyst team</strong>
+            <span><i /> Usually replies the same day</span>
+          </div>
+        </div>
+        <div className="chat-body">
+          {shown.map(([who, text], i) => (
+            <p className={`chat-bubble is-${who}`} key={`${i}-${text}`}>{text}</p>
+          ))}
+          {typing && (
+            <p className={`chat-bubble is-${chatScript[step]?.[0] || 'us'} is-typing`}><i /><i /><i /></p>
+          )}
+        </div>
+      </div>
+      {!compact && <div className="chat-call">
+        <span className="chat-call-icon"><Icon name="phone" /></span>
+        <div>
+          <span>Or call us</span>
+          <strong>09 875 7733</strong>
+        </div>
+      </div>}
+    </div>
+  )
+}
+
+function ContactVisual() {
+  return (
+    <div className="photo-visual photo-contact">
+      <span className="photo-glow" aria-hidden="true" />
+      <img src={contactImageSrc} alt="The AI Catlyst team, ready to help with your business" width="1187" height="719" loading="eager" decoding="async" fetchPriority="high" />
+      <div className="photo-chat"><ChatVisual compact /></div>
+      <div className="chat-call photo-call" aria-hidden="true">
+        <span className="chat-call-icon"><Icon name="phone" /></span>
+        <div>
+          <span>Call us</span>
+          <strong>09 875 7733</strong>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function useModalBehaviour(open, onClose) {
   useEffect(() => {
     if (!open) return undefined
     document.body.classList.add('modal-open')
@@ -1308,9 +1788,56 @@ function InquiryModal({ open, initialSolution, onClose }) {
       window.removeEventListener('keydown', onKey)
     }
   }, [open, onClose])
+}
 
-  const toggle = (name) => {
-    setSelected((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name])
+function SolutionInfoModal({ item, onClose, openInquiry }) {
+  useModalBehaviour(Boolean(item), onClose)
+  if (!item) return null
+  const [name, , purpose, text, category] = item
+  const [lead, rest] = splitLead(text)
+  const pressure = pressureMap.find(([, , systems]) => systems.includes(name))
+
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="solution-info-title">
+      <button className="modal-backdrop" type="button" aria-label="Close" onClick={onClose} />
+      <div className="modal-panel solution-info-panel">
+        <button className="modal-close" type="button" aria-label="Close" onClick={onClose}><LucideX strokeWidth={1.75} /></button>
+        <div className="solution-info-head">
+          <SolutionMark item={item} />
+          <div>
+            <span className="solution-info-tag">{category === 'growth' ? 'Growth system' : 'Efficiency system'}</span>
+            <h2 id="solution-info-title">{name}</h2>
+          </div>
+        </div>
+        <p className="solution-info-purpose">{purpose}</p>
+        <p className="solution-info-lead">{lead}</p>
+        {rest && <p className="solution-info-rest">{rest}</p>}
+        {pressure && (
+          <div className="solution-info-fit">
+            <span>Best for</span>
+            <strong>{pressure[0]} pressure</strong>
+            <em>{pressure[3]}</em>
+          </div>
+        )}
+        <div className="modal-actions solution-info-actions">
+          <button className="button primary" type="button" onClick={() => { onClose(); openInquiry(name) }}>Discuss {name}</button>
+          <a className="button secondary" href="/solutions/" onClick={onClose}>See all solutions</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function InquiryModal({ open, initialSolution, onClose }) {
+  const [selected, setSelected] = useState(() => initialSolution ? [initialSolution] : [])
+  const [note, setNote] = useState('')
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('idle')
+  useModalBehaviour(open, onClose)
+
+  const toggle = (solutionName) => {
+    setSelected((current) => current.includes(solutionName) ? current.filter((item) => item !== solutionName) : [...current, solutionName])
   }
 
   const submit = (event) => {
@@ -1330,14 +1857,32 @@ function InquiryModal({ open, initialSolution, onClose }) {
 
   if (!open) return null
 
+  const aside = (
+    <aside className="inquiry-aside">
+      <img src={logoSrc} alt="AI Catlyst" className="inquiry-logo" width="150" height="41" />
+      <h3>Talk to an expert</h3>
+      <p>Tell us where the pressure sits. A specialist will come back to you directly.</p>
+      <ol className="inquiry-steps">
+        <li><b>1</b><span>Share what you want to improve</span></li>
+        <li><b>2</b><span>We match the right systems</span></li>
+        <li><b>3</b><span>You decide what happens next</span></li>
+      </ol>
+      <div className="inquiry-contact">
+        <span>Prefer to talk now?</span>
+        <a href="tel:+6498757733">09 875 7733</a>
+      </div>
+    </aside>
+  )
+
   if (status === 'sent') {
     return (
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
         <button className="modal-backdrop" type="button" aria-label="Close inquiry" onClick={onClose} />
-        <div className="modal-panel inquiry-success">
-          <button className="modal-close" type="button" aria-label="Close inquiry" onClick={onClose}>×</button>
+        <div className="modal-panel inquiry-panel inquiry-success">
+          <button className="modal-close" type="button" aria-label="Close inquiry" onClick={onClose}><LucideX strokeWidth={1.75} /></button>
+          <span className="success-mark"><LucideCheck strokeWidth={2.25} /></span>
           <h2 id="inquiry-title">Message sent.</h2>
-          <p>Thanks, {name || 'there'} — we&rsquo;ve received your inquiry and will be in touch shortly.</p>
+          <p>Thanks, {name || 'there'}. We&rsquo;ve received your inquiry and a specialist will be in touch shortly.</p>
           <div className="modal-actions">
             <button className="button primary" type="button" onClick={onClose}>Done</button>
           </div>
@@ -1346,43 +1891,58 @@ function InquiryModal({ open, initialSolution, onClose }) {
     )
   }
 
+  const groups = [['growth', 'Growth'], ['efficiency', 'Efficiency']]
+
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
       <button className="modal-backdrop" type="button" aria-label="Close inquiry" onClick={onClose} />
-      <form className="modal-panel" onSubmit={submit}>
-        <button className="modal-close" type="button" aria-label="Close inquiry" onClick={onClose}>×</button>
-        <h2 id="inquiry-title">What solutions are you looking for?</h2>
-        <p>Select the systems you want to discuss and add a short note.</p>
-        <div className="inquiry-fields">
-          <label className="note-field">
-            <span>Your name</span>
-            <input type="text" value={name} onChange={(event) => setName(event.target.value)} required placeholder="Jane Smith" />
-          </label>
-          <label className="note-field">
-            <span>Your email</span>
-            <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required placeholder="jane@company.com" />
-          </label>
-        </div>
-        <div className="inquiry-options">
-          {solutionNames.map((name) => (
-            <label key={name} className={selected.includes(name) ? 'selected' : ''}>
-              <input type="checkbox" checked={selected.includes(name)} onChange={() => toggle(name)} />
-              <span>{name}</span>
+      <div className="modal-panel inquiry-panel">
+        <button className="modal-close" type="button" aria-label="Close inquiry" onClick={onClose}><LucideX strokeWidth={1.75} /></button>
+        {aside}
+        <form className="inquiry-form" onSubmit={submit}>
+          <h2 id="inquiry-title">What can we help with?</h2>
+          <p>Pick any systems you&rsquo;re curious about, or just leave a note.</p>
+          <div className="inquiry-fields">
+            <label className="note-field">
+              <span>Your name</span>
+              <input type="text" value={name} onChange={(event) => setName(event.target.value)} required placeholder="Jane Smith" autoComplete="name" />
             </label>
+            <label className="note-field">
+              <span>Your email</span>
+              <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required placeholder="jane@company.com" autoComplete="email" />
+            </label>
+          </div>
+          {groups.map(([key, title]) => (
+            <fieldset className="inquiry-group" key={key}>
+              <legend>{title}</legend>
+              <div className="inquiry-options">
+                {solutions.filter((item) => item[4] === key).map((item) => {
+                  const isOn = selected.includes(item[0])
+                  return (
+                    <label key={item[0]} className={isOn ? 'selected' : ''}>
+                      <input type="checkbox" checked={isOn} onChange={() => toggle(item[0])} />
+                      <span className="option-check" aria-hidden="true"><LucideCheck strokeWidth={3} /></span>
+                      <span>{item[0]}</span>
+                    </label>
+                  )
+                })}
+              </div>
+            </fieldset>
           ))}
-        </div>
-        <label className="note-field">
-          <span>Notes</span>
-          <textarea value={note} onChange={(event) => setNote(event.target.value)} rows="5" placeholder="Tell us what you want to improve, automate, or understand first." />
-        </label>
-        {status === 'error' && <p className="inquiry-error">Something went wrong sending your message. Please try again, or email us directly.</p>}
-        <div className="modal-actions">
-          <button className="button secondary" type="button" onClick={onClose}>Cancel</button>
-          <button className="button primary" type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Send'}
-          </button>
-        </div>
-      </form>
+          <label className="note-field">
+            <span>Notes</span>
+            <textarea value={note} onChange={(event) => setNote(event.target.value)} rows="4" placeholder="Tell us what you want to improve, automate, or understand first." />
+          </label>
+          {status === 'error' && <p className="inquiry-error">Something went wrong sending your message. Please try again, or call us on 09 875 7733.</p>}
+          <div className="modal-actions">
+            <span className="inquiry-count">{selected.length ? `${selected.length} selected` : 'No systems selected'}</span>
+            <button className="button secondary" type="button" onClick={onClose}>Cancel</button>
+            <button className="button primary" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send inquiry'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   )
 }
@@ -1766,7 +2326,7 @@ function Footer({ openInquiry }) {
             <img src={logoSrc} alt="AI Catlyst" width="170" height="47" loading="lazy" decoding="async" />
           </div>
           <p>{groupLine}</p>
-          <p>Driving Growth & Efficiencies with AI for businesses across Australia and New Zealand that need practical strategy, rapid deployment, and measurable bottom-line outcomes.</p>
+          <p>Auckland-based AI strategy and automation for businesses across New Zealand and Australia that need practical strategy, rapid deployment, and measurable bottom-line outcomes.</p>
         </div>
         <nav aria-label="Footer navigation">
           <span>Explore</span>
@@ -1774,22 +2334,23 @@ function Footer({ openInquiry }) {
         </nav>
         <nav aria-label="Footer solutions">
           <span>Solutions</span>
-          {solutions.slice(0, 5).map(([name]) => <a key={name} href="/solutions/">{name}</a>)}
+          {['Aircall', 'Veeam', 'esave.ai', 'Arrivo', 'RaechalAI'].map((name) => <a key={name} href={`/solutions/#${slugify(name)}`}>{name}</a>)}
+          <a className="footer-all-link" href="/solutions/">All {solutions.length} solutions &rarr;</a>
         </nav>
         <div className="footer-contact">
           <span>Get in touch</span>
           <button type="button" onClick={() => openInquiry()}>Talk to Our Experts</button>
-          <a className="footer-social-link" href="tel:+64273377500">
-            <Icon name="phone" /> 027 337 7500
+          <a className="footer-social-link" href="tel:+6498757733">
+            <Icon name="phone" /> 09 875 7733
           </a>
           <a
             className="footer-social-link"
-            href="https://www.google.com/maps/search/?api=1&query=8+Harley+Road,+Hauraki,+Auckland+0622"
+            href="https://www.google.com/maps/search/?api=1&query=Takapuna,+Auckland"
             target="_blank"
             rel="noreferrer"
             data-external
           >
-            <Icon name="pin" /> 8 Harley Road, Hauraki, Auckland 0622
+            <Icon name="pin" /> Takapuna, Auckland
           </a>
           <a
             className="footer-social-link"
